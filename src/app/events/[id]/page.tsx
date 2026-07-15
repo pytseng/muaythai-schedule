@@ -68,6 +68,8 @@ export default function EventDetailPage() {
         position="sticky"
         elevation={0}
         sx={{
+          top: 0,
+          zIndex: (theme) => theme.zIndex.appBar,
           bgcolor: "rgba(13,13,13,0.92)",
           backdropFilter: "blur(12px)",
           borderBottom: "1px solid",

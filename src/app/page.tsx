@@ -7,7 +7,6 @@ import {
   Button,
   CircularProgress,
   Container,
-  IconButton,
   Stack,
   Toolbar,
   Typography,
@@ -70,6 +69,8 @@ export default function HomePage() {
         position="sticky"
         elevation={0}
         sx={{
+          top: 0,
+          zIndex: (theme) => theme.zIndex.appBar,
           bgcolor: "rgba(13,13,13,0.92)",
           backdropFilter: "blur(12px)",
           borderBottom: "1px solid",
@@ -86,23 +87,6 @@ export default function HomePage() {
               Muay Thai live schedule
             </Typography>
           </Box>
-          <IconButton
-            aria-label="Refresh live events"
-            onClick={() => loadEvents(true)}
-            disabled={refreshing || loading}
-            sx={{
-              bgcolor: "primary.main",
-              color: "primary.contrastText",
-              "&:hover": { bgcolor: "primary.main", opacity: 0.9 },
-              "&.Mui-disabled": { bgcolor: "rgba(57,255,20,0.3)" },
-            }}
-          >
-            {refreshing ? (
-              <CircularProgress size={22} color="inherit" />
-            ) : (
-              <RefreshIcon />
-            )}
-          </IconButton>
         </Toolbar>
       </AppBar>
 
