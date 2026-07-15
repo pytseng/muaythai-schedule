@@ -120,6 +120,9 @@ export default function BoutCard({ bout }: { bout: Bout }) {
           useFlexGap
           sx={{ flexWrap: "wrap" }}
         >
+          {bout.cardSection && (
+            <Chip label={bout.cardSection} size="small" variant="outlined" />
+          )}
           {bout.isMainEvent && (
             <Chip label="MAIN" size="small" color="secondary" />
           )}
@@ -180,6 +183,25 @@ export default function BoutCard({ bout }: { bout: Bout }) {
             </Box>
           </Typography>
         </>
+      )}
+
+      {bout.sourceUrls[0] && (
+        <Typography
+          component="a"
+          href={bout.sourceUrls[0]}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="caption"
+          sx={{
+            display: "block",
+            mt: 1.5,
+            color: "text.secondary",
+            textDecoration: "underline",
+            textUnderlineOffset: 2,
+          }}
+        >
+          Source
+        </Typography>
       )}
     </Box>
   );

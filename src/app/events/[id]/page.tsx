@@ -150,7 +150,15 @@ export default function EventDetailPage() {
                 }
                 size="small"
               />
-              <Chip label={`${sortedBouts.length} bouts`} size="small" variant="outlined" />
+              <Chip
+                label={
+                  event.cardPending
+                    ? "Card TBA"
+                    : `${sortedBouts.length} bouts`
+                }
+                size="small"
+                variant="outlined"
+              />
             </Stack>
 
             <Box
@@ -178,6 +186,18 @@ export default function EventDetailPage() {
                     </Typography>
                   </Box>
                 </Stack>
+                {event.sourceUrls[0] && (
+                  <Typography
+                    component="a"
+                    href={event.sourceUrls[0]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="body2"
+                    sx={{ color: "primary.main", textDecoration: "underline" }}
+                  >
+                    Verify source
+                  </Typography>
+                )}
               </Stack>
             </Box>
 
@@ -185,11 +205,32 @@ export default function EventDetailPage() {
               Fight card
             </Typography>
 
-            <Stack spacing={1.5}>
-              {sortedBouts.map((bout) => (
-                <BoutCard key={bout.id} bout={bout} />
-              ))}
-            </Stack>
+            {event.cardPending || sortedBouts.length === 0 ? (
+              <Box
+                sx={{
+                  p: 3,
+                  borderRadius: 3,
+                  bgcolor: "background.paper",
+                  border: "1px dashed",
+                  borderColor: "divider",
+                  textAlign: "center",
+                }}
+              >
+                <Typography sx={{ fontWeight: 700, mb: 0.5 }}>
+                  Official fight card not published yet
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  Date and venue are confirmed. We will not invent matchups —
+                  check back after the promotion posts the card.
+                </Typography>
+              </Box>
+            ) : (
+              <Stack spacing={1.5}>
+                {sortedBouts.map((bout) => (
+                  <BoutCard key={bout.id} bout={bout} />
+                ))}
+              </Stack>
+            )}
           </Stack>
         )}
       </Container>

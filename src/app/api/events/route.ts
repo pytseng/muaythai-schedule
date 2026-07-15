@@ -17,6 +17,7 @@ export async function GET() {
   return NextResponse.json({
     events,
     scrapedAt,
-    source: "live-scrape://venues/rws+onefc+lumpinee+max+fairtex+channel7",
+    source:
+      "verified-only://onefc+rws+lumpinee (fabricated Max/Fairtex/CH7 stripped)",
   });
 }

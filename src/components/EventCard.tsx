@@ -120,9 +120,16 @@ export default function EventCard({ event }: { event: Event }) {
                     sx={{ color: "secondary.main", fontWeight: 600 }}
                     noWrap
                   >
-                    {event.mainCardSummary}
+                    {event.cardPending
+                      ? "Fight card TBA"
+                      : event.mainCardSummary}
                   </Typography>
                 </Stack>
+                <Typography variant="caption" color="text.secondary">
+                  {event.cardPending
+                    ? "Date confirmed · bouts not published"
+                    : `${event.bouts.length} bouts`}
+                </Typography>
               </Stack>
             </Box>
           </Stack>

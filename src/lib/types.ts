@@ -13,6 +13,12 @@ export type BoutMethod =
   | "dq"
   | null;
 
+export type Discipline =
+  | "Muay Thai"
+  | "Kickboxing"
+  | "MMA"
+  | "Submission Grappling";
+
 export interface Fighter {
   name: string;
   country: string;
@@ -26,23 +32,21 @@ export interface Bout {
   order: number;
   isMainEvent: boolean;
   isCoMain?: boolean;
+  /** Card subsection when one night has multiple billed shows */
+  cardSection?: string;
   weightClass: string;
-  discipline: "Muay Thai" | "Kickboxing" | "MMA";
+  discipline: Discipline;
   rounds: number;
   red: Fighter;
   blue: Fighter;
   result: BoutResult;
   method: BoutMethod;
   resultDetail?: string;
+  /** Provenance URLs for this bout */
+  sourceUrls: string[];
 }
 
-export type OrganizationId =
-  | "rws"
-  | "onefc"
-  | "lumpinee"
-  | "max"
-  | "fairtex"
-  | "channel7";
+export type OrganizationId = "rws" | "onefc" | "lumpinee";
 
 export interface Organization {
   id: OrganizationId;
@@ -65,6 +69,10 @@ export interface Event {
   mainCardSummary: string;
   bouts: Bout[];
   lastScrapedAt: string;
+  /** Event-level source URLs */
+  sourceUrls: string[];
+  /** True when event date is confirmed but official bout list not published yet */
+  cardPending?: boolean;
 }
 
 export interface EventsPayload {
