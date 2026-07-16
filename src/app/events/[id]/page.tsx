@@ -10,13 +10,13 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import Image from "next/image";
+import { Calendar, ChevronLeft, MapPin, Megaphone } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import BoutCard from "@/components/BoutCard";
 import FightCardInfo from "@/components/ios/FightCardInfo";
 import { ORGANIZATIONS } from "@/lib/events-data";
-import { IOS_ASSETS, ORG_LOGOS } from "@/lib/ios-assets";
+import { ORG_LOGOS } from "@/lib/ios-assets";
 import type { Event, EventsPayload } from "@/lib/types";
 
 export default function EventDetailPage() {
@@ -95,7 +95,7 @@ export default function EventDetailPage() {
             minHeight: 44,
           }}
         >
-          <ArrowBackIosNewIcon sx={{ fontSize: 18 }} />
+          <ChevronLeft size={22} strokeWidth={2} />
         </IconButton>
         <Typography
           sx={{
@@ -123,7 +123,7 @@ export default function EventDetailPage() {
           <Box sx={{ textAlign: "center", py: 6 }}>
             <Typography sx={{ color: "#FF453A", mb: 1 }}>{error}</Typography>
             <IconButton onClick={() => router.push("/")} sx={{ color: "var(--ios-accent)" }}>
-              <ArrowBackIosNewIcon />
+              <ChevronLeft size={22} strokeWidth={2} />
             </IconButton>
           </Box>
         )}
@@ -151,13 +151,13 @@ export default function EventDetailPage() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  bgcolor: logoSrc ? "transparent" : org.accent,
+                  bgcolor: "#000",
                 }}
               >
                 {logoSrc ? (
-                  <Image src={logoSrc} alt={org.shortName} fill sizes="56px" style={{ objectFit: "contain" }} />
+                  <Image src={logoSrc} alt={org.shortName} fill sizes="56px" style={{ objectFit: "cover" }} />
                 ) : (
-                  <Typography sx={{ fontWeight: 800, fontSize: "0.75rem", color: "#0A0A0A" }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: "0.75rem", color: org.accent }}>
                     {org.logoInitials}
                   </Typography>
                 )}
@@ -225,14 +225,14 @@ export default function EventDetailPage() {
               }}
             >
               <Stack spacing={1.25}>
-                <FightCardInfo iconSrc={IOS_ASSETS.iconCalendar}>
+                <FightCardInfo icon={Calendar}>
                   {format(parseISO(event.startTime), "EEEE, MMM d, yyyy · h:mm a")}
                 </FightCardInfo>
-                <FightCardInfo iconSrc={IOS_ASSETS.iconMapPin}>
+                <FightCardInfo icon={MapPin}>
                   {`${event.venue} · ${event.city}, ${event.country}`}
                 </FightCardInfo>
                 {!event.cardPending && (
-                  <FightCardInfo iconSrc={IOS_ASSETS.iconMegaphone}>
+                  <FightCardInfo icon={Megaphone}>
                     {event.mainCardSummary}
                   </FightCardInfo>
                 )}

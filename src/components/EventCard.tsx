@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { Box, Chip, Typography } from "@mui/material";
 import Image from "next/image";
+import { Calendar, MapPin, Megaphone } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import FightCardInfo from "@/components/ios/FightCardInfo";
 import { ORGANIZATIONS } from "@/lib/events-data";
-import { IOS_ASSETS, ORG_LOGOS } from "@/lib/ios-assets";
+import { EVENT_THUMBNAILS, ORG_LOGOS } from "@/lib/ios-assets";
 import type { Event } from "@/lib/types";
 
 function truncateMainCard(text: string, max = 38): string {
@@ -19,6 +20,8 @@ export default function EventCard({ event }: { event: Event }) {
   const start = parseISO(event.startTime);
   const isLive = event.status === "live";
   const logoSrc = ORG_LOGOS[event.organizationId];
+  const thumbSrc =
+    event.imageUrl ?? EVENT_THUMBNAILS[event.id] ?? EVENT_THUMBNAILS.fallback;
 
   return (
     <Box
@@ -53,7 +56,7 @@ export default function EventCard({ event }: { event: Event }) {
         }}
       >
         <Image
-          src={IOS_ASSETS.eventCardBg}
+          src={thumbSrc}
           alt=""
           fill
           sizes="108px"
@@ -70,7 +73,7 @@ export default function EventCard({ event }: { event: Event }) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            bgcolor: logoSrc ? "transparent" : org?.accent ?? "#333",
+            bgcolor: "#000",
           }}
         >
           {logoSrc ? (
@@ -79,14 +82,14 @@ export default function EventCard({ event }: { event: Event }) {
               alt={org?.shortName ?? "Organization"}
               fill
               sizes="48px"
-              style={{ objectFit: "contain" }}
+              style={{ objectFit: "cover" }}
             />
           ) : (
             <Typography
               sx={{
                 fontWeight: 800,
                 fontSize: "0.7rem",
-                color: "#0A0A0A",
+                color: org?.accent ?? "#fff",
               }}
             >
               {org?.logoInitials ?? "MT"}
@@ -137,13 +140,11 @@ export default function EventCard({ event }: { event: Event }) {
         </Box>
 
         <Box sx={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-          <FightCardInfo iconSrc={IOS_ASSETS.iconCalendar}>
+          <FightCardInfo icon={Calendar}>
             {format(start, "EEE, MMM d · h:mm a")}
           </FightCardInfo>
-          <FightCardInfo iconSrc={IOS_ASSETS.iconMapPin}>
-            {event.venue}
-          </FightCardInfo>
-          <FightCardInfo iconSrc={IOS_ASSETS.iconMegaphone}>
+          <FightCardInfo icon={MapPin}>{event.venue}</FightCardInfo>
+          <FightCardInfo icon={Megaphone}>
             {event.cardPending
               ? "Fight card TBA"
               : truncateMainCard(event.mainCardSummary)}

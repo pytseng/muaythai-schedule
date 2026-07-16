@@ -1,9 +1,7 @@
 "use client";
 
 import { Box, IconButton, InputBase } from "@mui/material";
-import SearchIcon from "@mui/icons-material/Search";
-import TuneIcon from "@mui/icons-material/Tune";
-import RefreshIcon from "@mui/icons-material/Refresh";
+import { RefreshCw, Search, SlidersHorizontal } from "lucide-react";
 
 interface BottomToolbarProps {
   search: string;
@@ -58,7 +56,7 @@ export default function BottomToolbar({
             WebkitBackdropFilter: "blur(20px)",
           }}
         >
-          <SearchIcon sx={{ fontSize: 18, color: "var(--ios-label-secondary)" }} />
+          <Search size={18} strokeWidth={2} color="var(--ios-label-secondary)" />
           <InputBase
             fullWidth
             placeholder="Search events"
@@ -89,16 +87,19 @@ export default function BottomToolbar({
             "&:hover": { bgcolor: "var(--ios-bg-tertiary-elevated)" },
           }}
         >
-          <RefreshIcon
+          <Box
+            component="span"
             sx={{
-              fontSize: 20,
-              animation: refreshing ? "spin 1s linear infinite" : "none",
-              "@keyframes spin": {
+              display: "inline-flex",
+              animation: refreshing ? "rc-spin 1s linear infinite" : "none",
+              "@keyframes rc-spin": {
                 from: { transform: "rotate(0deg)" },
                 to: { transform: "rotate(360deg)" },
               },
             }}
-          />
+          >
+            <RefreshCw size={20} strokeWidth={2} />
+          </Box>
         </IconButton>
 
         <IconButton
@@ -114,7 +115,7 @@ export default function BottomToolbar({
             "&:hover": { bgcolor: "var(--ios-bg-tertiary-elevated)" },
           }}
         >
-          <TuneIcon sx={{ fontSize: 20 }} />
+          <SlidersHorizontal size={20} strokeWidth={2} />
         </IconButton>
       </Box>
     </Box>

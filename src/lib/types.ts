@@ -73,6 +73,8 @@ export interface Event {
   sourceUrls: string[];
   /** True when event date is confirmed but official bout list not published yet */
   cardPending?: boolean;
+  /** Optional card thumbnail override */
+  imageUrl?: string;
 }
 
 export interface EventsPayload {

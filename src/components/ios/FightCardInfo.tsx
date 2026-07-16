@@ -1,26 +1,22 @@
 "use client";
 
 import { Box, Typography } from "@mui/material";
-import Image from "next/image";
+import type { LucideIcon } from "lucide-react";
 
 interface FightCardInfoProps {
-  iconSrc: string;
+  icon: LucideIcon;
   children: string;
 }
 
-export default function FightCardInfo({ iconSrc, children }: FightCardInfoProps) {
+export default function FightCardInfo({ icon: Icon, children }: FightCardInfoProps) {
   return (
     <Box sx={{ display: "flex", alignItems: "center", gap: "4px", minWidth: 0 }}>
-      <Box
-        sx={{
-          position: "relative",
-          width: 12,
-          height: 12,
-          flexShrink: 0,
-        }}
-      >
-        <Image src={iconSrc} alt="" fill sizes="12px" style={{ objectFit: "contain" }} />
-      </Box>
+      <Icon
+        size={12}
+        strokeWidth={2}
+        aria-hidden
+        style={{ flexShrink: 0, color: "var(--ios-label-secondary)" }}
+      />
       <Typography
         sx={{
           fontSize: "var(--ios-caption1-size)",

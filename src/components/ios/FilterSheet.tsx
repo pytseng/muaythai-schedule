@@ -4,11 +4,11 @@ import {
   Box,
   Button,
   Dialog,
+  Fade,
   FormControl,
   InputLabel,
   MenuItem,
   Select,
-  Slide,
   Stack,
   ToggleButton,
   ToggleButtonGroup,
@@ -26,11 +26,11 @@ const TIMEFRAMES: { value: TimeframeFilter; label: string }[] = [
   { value: "past", label: "Past" },
 ];
 
-const SlideUp = forwardRef(function SlideUp(
+const FadeTransition = forwardRef(function FadeTransition(
   props: TransitionProps & { children: React.ReactElement },
   ref: React.Ref<unknown>
 ) {
-  return <Slide direction="up" ref={ref} {...props} />;
+  return <Fade ref={ref} {...props} />;
 });
 
 interface FilterSheetProps {
@@ -60,37 +60,34 @@ export default function FilterSheet({
     <Dialog
       open={open}
       onClose={onClose}
-      slots={{ transition: SlideUp }}
+      slots={{ transition: FadeTransition }}
       fullWidth
-      maxWidth="sm"
+      maxWidth="xs"
+      sx={{
+        "& .MuiDialog-container": {
+          alignItems: "flex-end",
+          justifyContent: "center",
+          px: 2,
+          pb: "calc(var(--ios-toolbar-bottom-height) + var(--ios-safe-bottom) + 12px)",
+        },
+      }}
       slotProps={{
         paper: {
           sx: {
             m: 0,
-            position: "fixed",
-            bottom: 0,
-            left: 0,
-            right: 0,
-            maxWidth: "100%",
-            borderRadius: "16px 16px 0 0",
+            width: "100%",
+            maxWidth: 400,
+            borderRadius: "20px",
             bgcolor: "var(--ios-bg-secondary-elevated)",
-            pb: "calc(16px + var(--ios-safe-bottom))",
+            boxShadow: "0 16px 48px rgba(0,0,0,0.55)",
+            border: "1px solid rgba(255,255,255,0.08)",
+            overflow: "hidden",
           },
         },
-        backdrop: { sx: { bgcolor: "rgba(0,0,0,0.5)" } },
+        backdrop: { sx: { bgcolor: "rgba(0,0,0,0.45)" } },
       }}
     >
-      <Box sx={{ px: 2, pt: 2 }}>
-        <Box
-          sx={{
-            width: 36,
-            height: 5,
-            borderRadius: "100px",
-            bgcolor: "var(--ios-separator)",
-            mx: "auto",
-            mb: 2,
-          }}
-        />
+      <Box sx={{ px: 2, pt: 2.5, pb: 2 }}>
         <Typography
           sx={{
             fontSize: "20px",
@@ -155,6 +152,15 @@ export default function FilterSheet({
               label="Location"
               value={city}
               onChange={(e) => onCityChange(e.target.value)}
+              MenuProps={{
+                disablePortal: true,
+                PaperProps: {
+                  sx: {
+                    bgcolor: "var(--ios-bg-tertiary-elevated)",
+                    backgroundImage: "none",
+                  },
+                },
+              }}
               sx={{
                 minHeight: 48,
                 borderRadius: "12px",
