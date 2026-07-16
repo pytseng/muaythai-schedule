@@ -154,10 +154,12 @@ export default function FilterSheet({
               onChange={(e) => onCityChange(e.target.value)}
               MenuProps={{
                 disablePortal: true,
-                PaperProps: {
-                  sx: {
-                    bgcolor: "var(--ios-bg-tertiary-elevated)",
-                    backgroundImage: "none",
+                slotProps: {
+                  paper: {
+                    sx: {
+                      bgcolor: "var(--ios-bg-tertiary-elevated)",
+                      backgroundImage: "none",
+                    },
                   },
                 },
               }}
