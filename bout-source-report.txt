@@ -1,0 +1,379 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+RINGCARD verified bout source report
+Generated: 2026-07-15T04:57:12.850Z
+Events: 9
+========================================================================================
+
+EVENT  ONE Friday Fights 161 & The Inner Circle 21
+  id        one-ff-161
+  when      2026-07-10T19:30:00+07:00
+  venue     Lumpinee Boxing Stadium, Bangkok
+  status    completed
+  main      Jaradchai Maxjandee vs. Othman Rhouni
+  eventSrc  [verified] Event and bouts sourced from cited coverage.
+             url: https://www.beinsports.com/en-us/mixed-martial-arts/one-championship/articles/one-friday-fights-161-results-18-year-old-star-jaradchai-overcomes-adversity-petsiam-demolishes-taghizade-2026-07-10
+             url: https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url: https://www.onefc.com/news/one-friday-fights-161-main-event-result-jaradchai-survives-knockdown-to-rally-past-othman-rhouni/
+             url: https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url: https://www.onefc.com/news/the-inner-circle-21-co-main-event-result-shozo-isojima-stops-eduard-folayang-with-wild-first-round-finish/
+----------------------------------------------------------------------------------------
+  [VERIFIED ] #1  Jaradchai Maxjandee  vs  Othman Rhouni
+             Muay Thai · Flyweight · result=red_win (Unanimous Decision) · ONE Friday Fights 161
+             note: Matchup and result cited in source coverage.
+             url:  https://www.beinsports.com/en-us/mixed-martial-arts/one-championship/articles/one-friday-fights-161-results-18-year-old-star-jaradchai-overcomes-adversity-petsiam-demolishes-taghizade-2026-07-10
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url:  https://www.onefc.com/news/one-friday-fights-161-main-event-result-jaradchai-survives-knockdown-to-rally-past-othman-rhouni/
+  [VERIFIED ] #2  Petsiam T2A Waterubon  vs  Nihad Taghizade
+             Kickboxing · Strawweight · result=red_win (TKO R1 1:53) · ONE Friday Fights 161
+             note: Matchup and result cited in source coverage.
+             url:  https://www.beinsports.com/en-us/mixed-martial-arts/one-championship/articles/one-friday-fights-161-results-18-year-old-star-jaradchai-overcomes-adversity-petsiam-demolishes-taghizade-2026-07-10
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url:  https://www.onefc.com/news/one-friday-fights-161-main-event-result-jaradchai-survives-knockdown-to-rally-past-othman-rhouni/
+  [VERIFIED ] #3  Petsangwan Sor Samarngarment  vs  Tonglampoon FA Group
+             Muay Thai · Strawweight · result=red_win (KO R1 2:57) · ONE Friday Fights 161
+             note: Matchup and result cited in source coverage.
+             url:  https://www.beinsports.com/en-us/mixed-martial-arts/one-championship/articles/one-friday-fights-161-results-18-year-old-star-jaradchai-overcomes-adversity-petsiam-demolishes-taghizade-2026-07-10
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url:  https://www.onefc.com/news/one-friday-fights-161-main-event-result-jaradchai-survives-knockdown-to-rally-past-othman-rhouni/
+  [VERIFIED ] #4  Tom Keogh  vs  Michael Baranov
+             Muay Thai · Featherweight · result=red_win (KO R2 0:46) · ONE Friday Fights 161
+             note: Matchup and result cited in source coverage.
+             url:  https://www.beinsports.com/en-us/mixed-martial-arts/one-championship/articles/one-friday-fights-161-results-18-year-old-star-jaradchai-overcomes-adversity-petsiam-demolishes-taghizade-2026-07-10
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url:  https://www.onefc.com/news/one-friday-fights-161-main-event-result-jaradchai-survives-knockdown-to-rally-past-othman-rhouni/
+  [VERIFIED ] #5  Klarob NuiCafeboran  vs  Omar El Halabi
+             Muay Thai · Flyweight · result=red_win (Unanimous Decision) · ONE Friday Fights 161
+             note: Matchup and result cited in source coverage.
+             url:  https://www.beinsports.com/en-us/mixed-martial-arts/one-championship/articles/one-friday-fights-161-results-18-year-old-star-jaradchai-overcomes-adversity-petsiam-demolishes-taghizade-2026-07-10
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url:  https://www.onefc.com/news/one-friday-fights-161-main-event-result-jaradchai-survives-knockdown-to-rally-past-othman-rhouni/
+  [VERIFIED ] #6  Kulabkaw Luksingnamchai  vs  Meshal Alsaeed
+             Muay Thai · Bantamweight · result=red_win (TKO R2 1:15) · ONE Friday Fights 161
+             note: Matchup and result cited in source coverage.
+             url:  https://www.beinsports.com/en-us/mixed-martial-arts/one-championship/articles/one-friday-fights-161-results-18-year-old-star-jaradchai-overcomes-adversity-petsiam-demolishes-taghizade-2026-07-10
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url:  https://www.onefc.com/news/one-friday-fights-161-main-event-result-jaradchai-survives-knockdown-to-rally-past-othman-rhouni/
+  [VERIFIED ] #7  Go Todoroki  vs  Alexandre Khan
+             MMA · Featherweight · result=red_win (KO R1 3:21) · ONE Friday Fights 161
+             note: Matchup and result cited in source coverage.
+             url:  https://www.beinsports.com/en-us/mixed-martial-arts/one-championship/articles/one-friday-fights-161-results-18-year-old-star-jaradchai-overcomes-adversity-petsiam-demolishes-taghizade-2026-07-10
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url:  https://www.onefc.com/news/one-friday-fights-161-main-event-result-jaradchai-survives-knockdown-to-rally-past-othman-rhouni/
+  [VERIFIED ] #8  Sunvo Torfunfarm  vs  Khundet PK Saenchai
+             Muay Thai · Flyweight · result=red_win (KO R3 2:28) · ONE Friday Fights 161
+             note: Matchup and result cited in source coverage.
+             url:  https://www.beinsports.com/en-us/mixed-martial-arts/one-championship/articles/one-friday-fights-161-results-18-year-old-star-jaradchai-overcomes-adversity-petsiam-demolishes-taghizade-2026-07-10
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url:  https://www.onefc.com/news/one-friday-fights-161-main-event-result-jaradchai-survives-knockdown-to-rally-past-othman-rhouni/
+  [VERIFIED ] #9  Phatiphan Arthinkong  vs  J Han
+             Submission Grappling · Featherweight · result=red_win (Unanimous Decision) · ONE Friday Fights 161
+             note: Matchup and result cited in source coverage.
+             url:  https://www.beinsports.com/en-us/mixed-martial-arts/one-championship/articles/one-friday-fights-161-results-18-year-old-star-jaradchai-overcomes-adversity-petsiam-demolishes-taghizade-2026-07-10
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url:  https://www.onefc.com/news/one-friday-fights-161-main-event-result-jaradchai-survives-knockdown-to-rally-past-othman-rhouni/
+  [VERIFIED ] #10  Min Sung Kang  vs  Yusei Iwakura
+             MMA · Lightweight · result=red_win (KO R2 2:07) · ONE Friday Fights 161
+             note: Matchup and result cited in source coverage.
+             url:  https://www.beinsports.com/en-us/mixed-martial-arts/one-championship/articles/one-friday-fights-161-results-18-year-old-star-jaradchai-overcomes-adversity-petsiam-demolishes-taghizade-2026-07-10
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url:  https://www.onefc.com/news/one-friday-fights-161-main-event-result-jaradchai-survives-knockdown-to-rally-past-othman-rhouni/
+  [VERIFIED ] #11  Joshua Pacio  vs  Mansur Malachiev
+             MMA · Strawweight · result=red_win (RNC R1 4:23 (title defense)) · The Inner Circle 21
+             note: Matchup and result cited in source coverage.
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url:  https://www.onefc.com/news/the-inner-circle-21-co-main-event-result-shozo-isojima-stops-eduard-folayang-with-wild-first-round-finish/
+  [VERIFIED ] #12  Shozo Isojima  vs  Eduard Folayang
+             MMA · Lightweight · result=red_win (TKO R1 4:29) · The Inner Circle 21
+             note: Matchup and result cited in source coverage.
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+             url:  https://www.onefc.com/news/the-inner-circle-21-co-main-event-result-shozo-isojima-stops-eduard-folayang-with-wild-first-round-finish/
+  [VERIFIED ] #13  Detchawalit Silkmuaythai  vs  Tom Casse
+             Muay Thai · Catchweight · result=red_win (Unanimous Decision) · The Inner Circle 21
+             note: Matchup and result cited in source coverage.
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+  [VERIFIED ] #14  Ali Kelat  vs  Elies Abdelali
+             Muay Thai · Catchweight · result=red_win (TKO R3 2:29) · The Inner Circle 21
+             note: Matchup and result cited in source coverage.
+             url:  https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/
+
+EVENT  Lumpinee Super Champ — July 11
+  id        lsc-2026-07-11
+  when      2026-07-11T18:30:00+07:00
+  venue     Lumpinee Boxing Stadium, Bangkok
+  status    completed
+  main      Kittisak vs. Hasnain (123 lbs)
+  eventSrc  [card_pending_results] Card verified; some results still pending source confirmation.
+             url: https://lumpineestadium.com/fights/lumpinee-super-champ-11-july-2026
+----------------------------------------------------------------------------------------
+  [CARD/WAIT] #1  Fahpah Jimjam Boxing  vs  Srithonchai Sor.Phetmongkolchai
+             Muay Thai · 104 lbs · result=pending
+             note: Matchup listed on official stadium card; result not confirmed in our sources yet.
+             url:  https://lumpineestadium.com/fights/lumpinee-super-champ-11-july-2026
+  [CARD/WAIT] #2  Revo Sor.Songtham  vs  Alessandra Manenti
+             Muay Thai · 121 lbs · result=pending
+             note: Matchup listed on official stadium card; result not confirmed in our sources yet.
+             url:  https://lumpineestadium.com/fights/lumpinee-super-champ-11-july-2026
+  [CARD/WAIT] #3  Saketdao Phetphrommakhun  vs  Zakaria Aatar
+             Muay Thai · 114 lbs · result=pending
+             note: Matchup listed on official stadium card; result not confirmed in our sources yet.
+             url:  https://lumpineestadium.com/fights/lumpinee-super-champ-11-july-2026
+  [CARD/WAIT] #4  Dechuthai Sor.Songtham  vs  Mohamed-Amine Tijani
+             Muay Thai · 138 lbs · result=pending
+             note: Matchup listed on official stadium card; result not confirmed in our sources yet.
+             url:  https://lumpineestadium.com/fights/lumpinee-super-champ-11-july-2026
+  [CARD/WAIT] #5  Kao Por.Homklin  vs  Alessandro Mele
+             Muay Thai · 129 lbs · result=pending
+             note: Matchup listed on official stadium card; result not confirmed in our sources yet.
+             url:  https://lumpineestadium.com/fights/lumpinee-super-champ-11-july-2026
+  [CARD/WAIT] #6  Jafoong Phetphrommakhun  vs  Khalid Sailane
+             Muay Thai · 143 lbs · result=pending
+             note: Matchup listed on official stadium card; result not confirmed in our sources yet.
+             url:  https://lumpineestadium.com/fights/lumpinee-super-champ-11-july-2026
+  [CARD/WAIT] #7  Kittisak Jimjam Boxing  vs  Hasnain Tiger Eye MMA
+             Muay Thai · 123 lbs · result=pending
+             note: Matchup listed on official stadium card; result not confirmed in our sources yet.
+             url:  https://lumpineestadium.com/fights/lumpinee-super-champ-11-july-2026
+
+EVENT  RWS Rajadamnern World Series 202
+  id        rws-2026-07-11
+  when      2026-07-11T19:00:00+07:00
+  venue     Rajadamnern Stadium, Bangkok
+  status    completed
+  main      Niall McGreevy KO Tapaokaew (Welterweight Title)
+  eventSrc  [verified] Event and bouts sourced from cited coverage.
+             url: https://muaythairecords.com/events/rajadamnern-world-series-202-th
+             url: https://zianmuay.org/news_muay_detail-5244
+             url: https://www.bbc.com/sport/articles/c5yz16r1ggeo
+----------------------------------------------------------------------------------------
+  [VERIFIED ] #1  Nakrarin Thepracha  vs  Zhao Zijian
+             Muay Thai · Welterweight (147 lbs) · result=red_win (TKO R2)
+             note: Matchup and result cited in source coverage.
+             url:  https://muaythairecords.com/events/rajadamnern-world-series-202-th
+             url:  https://zianmuay.org/news_muay_detail-5244
+             url:  https://www.bbc.com/sport/articles/c5yz16r1ggeo
+  [VERIFIED ] #2  Sinue Juarez Victorino  vs  Hu Ye
+             Muay Thai · Super Lightweight (132 lbs) · result=red_win (Unanimous Decision)
+             note: Matchup and result cited in source coverage.
+             url:  https://muaythairecords.com/events/rajadamnern-world-series-202-th
+             url:  https://zianmuay.org/news_muay_detail-5244
+             url:  https://www.bbc.com/sport/articles/c5yz16r1ggeo
+  [VERIFIED ] #3  Kimluay Wankhongohm  vs  Tadhg Gannon
+             Muay Thai · Super Welterweight (140 lbs) · result=red_win (Unanimous Decision)
+             note: Matchup and result cited in source coverage.
+             url:  https://muaythairecords.com/events/rajadamnern-world-series-202-th
+             url:  https://zianmuay.org/news_muay_detail-5244
+             url:  https://www.bbc.com/sport/articles/c5yz16r1ggeo
+  [VERIFIED ] #4  PheuThai Por.Panomporn  vs  Hamza Sabri
+             Muay Thai · Lightweight (155 lbs) · result=red_win (KO R2)
+             note: Matchup and result cited in source coverage.
+             url:  https://muaythairecords.com/events/rajadamnern-world-series-202-th
+             url:  https://zianmuay.org/news_muay_detail-5244
+             url:  https://www.bbc.com/sport/articles/c5yz16r1ggeo
+  [VERIFIED ] #5  Kirill Khomutov  vs  Erdem Dincer
+             Muay Thai · Welterweight (147 lbs) · result=red_win (TKO R2)
+             note: Matchup and result cited in source coverage.
+             url:  https://muaythairecords.com/events/rajadamnern-world-series-202-th
+             url:  https://zianmuay.org/news_muay_detail-5244
+             url:  https://www.bbc.com/sport/articles/c5yz16r1ggeo
+  [VERIFIED ] #6  Tapaokaew Singha Mawynn  vs  Niall McGreevy
+             Muay Thai · Welterweight Title (147 lbs) · result=blue_win (KO R2 — Rajadamnern Welterweight Title)
+             note: Matchup and result cited in source coverage.
+             url:  https://muaythairecords.com/events/rajadamnern-world-series-202-th
+             url:  https://zianmuay.org/news_muay_detail-5244
+             url:  https://www.bbc.com/sport/articles/c5yz16r1ggeo
+  [VERIFIED ] #7  Rungratree RongrienRatchawinitBangKaew  vs  Rhona Walker
+             Muay Thai · Flyweight (112 lbs) · result=red_win (Split Decision)
+             note: Matchup and result cited in source coverage.
+             url:  https://muaythairecords.com/events/rajadamnern-world-series-202-th
+             url:  https://zianmuay.org/news_muay_detail-5244
+             url:  https://www.bbc.com/sport/articles/c5yz16r1ggeo
+
+EVENT  ONE Friday Fights 162 & The Inner Circle 22
+  id        one-ff-162
+  when      2026-07-17T18:30:00+07:00
+  venue     Lumpinee Boxing Stadium, Bangkok
+  status    upcoming
+  main      Kongklai vs. Adam Benwarwar · Di Bella vs. Zhang title
+  eventSrc  [verified] Event and bouts sourced from cited coverage.
+             url: https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url: https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+----------------------------------------------------------------------------------------
+  [VERIFIED ] #1  Yuki Yoza  vs  Ben Woolliss
+             Kickboxing · Bantamweight · result=pending · The Inner Circle 22
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+  [VERIFIED ] #2  Sonrak  vs  Wuttikrai
+             Muay Thai · Bantamweight · result=pending · The Inner Circle 22
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+  [VERIFIED ] #3  Kompikart  vs  Mustafa Al-Tekreeti
+             Muay Thai · Lightweight · result=pending · The Inner Circle 22
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+  [VERIFIED ] #4  Helena Crevar  vs  Paige Ivette Clymer
+             Submission Grappling · Openweight · result=pending · The Inner Circle 22
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+  [VERIFIED ] #5  Jonathan Di Bella  vs  Zhang Peimian
+             Kickboxing · Strawweight Kickboxing World Championship · result=pending · The Inner Circle 22
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+  [VERIFIED ] #6  Mia Trevorrow  vs  Magdalena Pircher
+             Muay Thai · Atomweight · result=pending · ONE Friday Fights 162
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+  [VERIFIED ] #7  Mathieu Greco  vs  Eldiyar Alymseiitov
+             MMA · Bantamweight · result=pending · ONE Friday Fights 162
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+  [VERIFIED ] #8  Isaiah Badato  vs  Ryunosuke Omori
+             Kickboxing · Strawweight · result=pending · ONE Friday Fights 162
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+  [VERIFIED ] #9  Petubon Sor Teanchai  vs  Lerdsila Jitmuangnon
+             Muay Thai · Flyweight · result=pending · ONE Friday Fights 162
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+  [VERIFIED ] #10  Jaxson Hayman  vs  Liu Quan
+             Muay Thai · Lightweight · result=pending · ONE Friday Fights 162
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+  [VERIFIED ] #11  Singsuek Sakanupong  vs  Watcharaphon Risingmuaythai
+             Muay Thai · Strawweight · result=pending · ONE Friday Fights 162
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+  [VERIFIED ] #12  Buakaew Sor Sor Pakorn  vs  Aldo Cruz
+             Muay Thai · Flyweight · result=pending · ONE Friday Fights 162
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+  [VERIFIED ] #13  Khunponnoi Sor Sommai  vs  Gregor Thom
+             Muay Thai · Flyweight · result=pending · ONE Friday Fights 162
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+  [VERIFIED ] #14  Kongklai Sor Sommai  vs  Adam Benwarwar
+             Muay Thai · Bantamweight · result=pending · ONE Friday Fights 162
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/
+             url:  https://lumpineestadium.com/fights/one-friday-fights-17-july-2026
+
+EVENT  ONE Fight Night 45: Lessei vs. Rabah
+  id        one-fn-45
+  when      2026-07-18T08:00:00+07:00
+  venue     Lumpinee Boxing Stadium, Bangkok
+  status    upcoming
+  main      Luke Lessei vs. Mohamed Younes Rabah
+  eventSrc  [verified] Event and bouts sourced from cited coverage.
+             url: https://www.onefc.com/events/onefightnight45/
+             url: https://lumpineestadium.com/fights/one-fight-night-18-july-2026
+----------------------------------------------------------------------------------------
+  [VERIFIED ] #1  Sanzhar Zakirov  vs  Ruslan Satiev
+             MMA · Flyweight · result=pending
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/events/onefightnight45/
+             url:  https://lumpineestadium.com/fights/one-fight-night-18-july-2026
+  [VERIFIED ] #2  Ayaka Miura  vs  Victoria Souza
+             MMA · Strawweight · result=pending
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/events/onefightnight45/
+             url:  https://lumpineestadium.com/fights/one-fight-night-18-july-2026
+  [VERIFIED ] #3  Black Panther  vs  Sean Climaco
+             Muay Thai · Flyweight · result=pending
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/events/onefightnight45/
+             url:  https://lumpineestadium.com/fights/one-fight-night-18-july-2026
+  [VERIFIED ] #4  Bokang Masunyane  vs  Lee Seung Cheol
+             MMA · Strawweight · result=pending
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/events/onefightnight45/
+             url:  https://lumpineestadium.com/fights/one-fight-night-18-july-2026
+  [VERIFIED ] #5  Felipe Lobo  vs  Dmitrii Kovtun
+             Muay Thai · Bantamweight · result=pending
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/events/onefightnight45/
+             url:  https://lumpineestadium.com/fights/one-fight-night-18-july-2026
+  [VERIFIED ] #6  Jihin Radzuan  vs  Anastasia Nikolakakos
+             MMA · Atomweight · result=pending
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/events/onefightnight45/
+             url:  https://lumpineestadium.com/fights/one-fight-night-18-july-2026
+  [VERIFIED ] #7  Lito Adiwang  vs  Antonio Cesar
+             MMA · Flyweight · result=pending
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/events/onefightnight45/
+             url:  https://lumpineestadium.com/fights/one-fight-night-18-july-2026
+  [VERIFIED ] #8  Suablack Tor Pran49  vs  Stephen Irvine
+             Muay Thai · Flyweight · result=pending
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/events/onefightnight45/
+             url:  https://lumpineestadium.com/fights/one-fight-night-18-july-2026
+  [VERIFIED ] #9  Luke Lessei  vs  Mohamed Younes Rabah
+             Muay Thai · Featherweight · result=pending
+             note: Published upcoming fight card.
+             url:  https://www.onefc.com/events/onefightnight45/
+             url:  https://lumpineestadium.com/fights/one-fight-night-18-july-2026
+
+EVENT  Lumpinee Super Champ — July 18
+  id        lsc-2026-07-18
+  when      2026-07-18T18:30:00+07:00
+  venue     Lumpinee Boxing Stadium, Bangkok
+  status    upcoming
+  main      Fight card TBA
+  eventSrc  [schedule_tba] Event date/venue confirmed; official fight card not published yet.
+             url: https://lumpineestadium.com/event/lumpinee-super-fight-saturday/2026-07-18-18-30
+----------------------------------------------------------------------------------------
+  (no bouts — fight card TBA)
+
+EVENT  RWS Muay Thai — July 18
+  id        rws-2026-07-18
+  when      2026-07-18T19:00:00+07:00
+  venue     Rajadamnern Stadium, Bangkok
+  status    upcoming
+  main      Fight card TBA
+  eventSrc  [schedule_tba] Event date/venue confirmed; official fight card not published yet.
+             url: https://muaytix.com/rws-rajadamnern-world-series/schedule
+             url: https://luimuaythai.com/stadium-locations/rws/
+----------------------------------------------------------------------------------------
+  (no bouts — fight card TBA)
+
+EVENT  Lumpinee Super Champ — July 25
+  id        lsc-2026-07-25
+  when      2026-07-25T18:30:00+07:00
+  venue     Lumpinee Boxing Stadium, Bangkok
+  status    upcoming
+  main      Fight card TBA
+  eventSrc  [schedule_tba] Event date/venue confirmed; official fight card not published yet.
+             url: https://lumpineestadium.com/event/lumpinee-super-fight-saturday/2026-07-25-18-30
+----------------------------------------------------------------------------------------
+  (no bouts — fight card TBA)
+
+EVENT  RWS Muay Thai — July 25
+  id        rws-2026-07-25
+  when      2026-07-25T19:00:00+07:00
+  venue     Rajadamnern Stadium, Bangkok
+  status    upcoming
+  main      Fight card TBA
+  eventSrc  [schedule_tba] Event date/venue confirmed; official fight card not published yet.
+             url: https://muaytix.com/rws-rajadamnern-world-series/schedule
+             url: https://luimuaythai.com/stadium-locations/rws/
+----------------------------------------------------------------------------------------
+  (no bouts — fight card TBA)
+
+========================================================================================
+SUMMARY
+  verified bouts            44
+  card listed, result wait  7  (LSC Jul 11)
+  schedule TBA events       4  (date only, no invented bouts)
+  total bouts               51

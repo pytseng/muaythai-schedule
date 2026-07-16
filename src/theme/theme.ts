@@ -7,79 +7,113 @@ export const theme = createTheme({
   palette: {
     mode: "dark",
     primary: {
-      main: "#39FF14",
-      contrastText: "#0A0A0A",
+      main: "#0A84FF",
+      contrastText: "#FFFFFF",
     },
     secondary: {
-      main: "#FF6A00",
-      contrastText: "#0A0A0A",
+      main: "#30D158",
+      contrastText: "#000000",
     },
     background: {
-      default: "#0D0D0D",
-      paper: "#161616",
+      default: "#000000",
+      paper: "#2C2C2E",
     },
     text: {
       primary: "#FFFFFF",
-      secondary: "#B0B0B0",
+      secondary: "rgba(235, 235, 245, 0.7)",
     },
-    success: { main: "#39FF14" },
-    warning: { main: "#FF6A00" },
-    error: { main: "#FF1744" },
-    divider: "rgba(255,255,255,0.08)",
+    success: { main: "#30D158" },
+    warning: { main: "#FF9F0A" },
+    error: { main: "#FF453A" },
+    divider: "rgba(84, 84, 88, 0.65)",
   },
   typography: {
     fontFamily: [
-      "var(--font-geist-sans)",
-      "Oswald",
-      "Arial Black",
+      "var(--font-ios)",
+      "-apple-system",
+      "BlinkMacSystemFont",
+      '"SF Pro Text"',
+      '"SF Pro Display"',
+      "system-ui",
       "sans-serif",
     ].join(","),
-    h1: { fontWeight: 800, letterSpacing: "-0.02em" },
-    h2: { fontWeight: 800, letterSpacing: "-0.02em" },
-    h3: { fontWeight: 700 },
-    h4: { fontWeight: 700 },
-    h5: { fontWeight: 700 },
-    h6: { fontWeight: 700 },
-    button: { fontWeight: 700, textTransform: "none" as const },
+    h1: {
+      fontSize: "34px",
+      fontWeight: 700,
+      lineHeight: "41px",
+      letterSpacing: "0.4px",
+    },
+    h2: {
+      fontSize: "22px",
+      fontWeight: 700,
+      lineHeight: "28px",
+      letterSpacing: "-0.26px",
+    },
+    h5: {
+      fontSize: "22px",
+      fontWeight: 700,
+      lineHeight: "28px",
+      letterSpacing: "-0.26px",
+    },
+    h6: {
+      fontSize: "17px",
+      fontWeight: 600,
+      lineHeight: "22px",
+    },
+    body2: {
+      fontSize: "12px",
+      lineHeight: "16px",
+    },
+    caption: {
+      fontSize: "12px",
+      lineHeight: "14px",
+      color: "rgba(235, 235, 245, 0.7)",
+    },
+    button: { fontWeight: 600, textTransform: "none" as const },
   },
-  shape: { borderRadius: 12 },
+  shape: { borderRadius: 16 },
   components: {
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
         root: {
-          minHeight: 48,
+          minHeight: 44,
           borderRadius: 12,
-          fontSize: "1rem",
-          variants: [
-            {
-              props: { variant: "contained", color: "primary" },
-              style: {
-                boxShadow: "0 0 20px rgba(57, 255, 20, 0.25)",
-              },
-            },
-          ],
+          fontSize: "17px",
         },
       },
     },
     MuiIconButton: {
       styleOverrides: {
         root: {
-          minWidth: 48,
-          minHeight: 48,
+          minWidth: 44,
+          minHeight: 44,
         },
       },
     },
     MuiChip: {
       styleOverrides: {
-        root: { fontWeight: 700 },
+        root: {
+          fontWeight: 600,
+          fontSize: "11px",
+          height: 24,
+        },
       },
     },
     MuiCard: {
       styleOverrides: {
         root: {
           backgroundImage: "none",
-          border: "1px solid rgba(255,255,255,0.06)",
+          boxShadow: "none",
+        },
+      },
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          backgroundImage: "none",
+          backgroundColor: "#2C2C2E",
+          borderRadius: "16px 16px 0 0",
         },
       },
     },

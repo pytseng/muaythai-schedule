@@ -12,27 +12,41 @@ import type { Bout } from "@/lib/types";
 
 function resultLabel(bout: Bout): {
   text: string;
-  color: "default" | "primary" | "secondary" | "success" | "warning" | "error";
+  bg: string;
+  color: string;
 } {
   switch (bout.result) {
     case "pending":
-      return { text: "Pending", color: "warning" };
-    case "red_win":
       return {
-        text: bout.resultDetail || bout.method?.toUpperCase() || "WIN",
-        color: "success",
+        text: "Pending",
+        bg: "var(--ios-fill-tertiary)",
+        color: "var(--ios-label-primary)",
       };
+    case "red_win":
     case "blue_win":
       return {
         text: bout.resultDetail || bout.method?.toUpperCase() || "WIN",
-        color: "success",
+        bg: "var(--ios-accent-green)",
+        color: "#000",
       };
     case "draw":
-      return { text: "Draw", color: "default" };
+      return {
+        text: "Draw",
+        bg: "var(--ios-fill-tertiary)",
+        color: "var(--ios-label-primary)",
+      };
     case "nc":
-      return { text: "No Contest", color: "default" };
+      return {
+        text: "No Contest",
+        bg: "var(--ios-fill-tertiary)",
+        color: "var(--ios-label-primary)",
+      };
     default:
-      return { text: "Pending", color: "warning" };
+      return {
+        text: "Pending",
+        bg: "var(--ios-fill-tertiary)",
+        color: "var(--ios-label-primary)",
+      };
   }
 }
 
@@ -51,7 +65,7 @@ function FighterSide({
 }) {
   return (
     <Stack
-      spacing={1}
+      spacing={0.75}
       sx={{
         flex: 1,
         minWidth: 0,
@@ -64,23 +78,26 @@ function FighterSide({
         sx={{
           width: 64,
           height: 64,
-          border: won ? "2px solid" : "2px solid transparent",
-          borderColor: won ? "primary.main" : "transparent",
-          boxShadow: won ? "0 0 12px rgba(57,255,20,0.35)" : "none",
+          border: won ? "2px solid var(--ios-accent-green)" : "2px solid transparent",
         }}
       />
       <Typography
-        variant="subtitle2"
         sx={{
-          fontWeight: 800,
+          fontWeight: 700,
           textAlign: align,
           lineHeight: 1.2,
-          fontSize: "0.9rem",
+          fontSize: "15px",
+          color: "var(--ios-label-primary)",
         }}
       >
         {name}
       </Typography>
-      <Typography variant="caption" color="text.secondary">
+      <Typography
+        sx={{
+          fontSize: "12px",
+          color: "var(--ios-label-secondary)",
+        }}
+      >
         {country}
       </Typography>
     </Stack>
@@ -96,13 +113,11 @@ export default function BoutCard({ bout }: { bout: Bout }) {
     <Box
       sx={{
         p: 2,
-        borderRadius: 3,
-        bgcolor: "background.paper",
-        border: "1px solid",
-        borderColor: bout.isMainEvent ? "secondary.main" : "divider",
-        boxShadow: bout.isMainEvent
-          ? "0 0 24px rgba(255,106,0,0.12)"
-          : "none",
+        borderRadius: "var(--ios-card-radius)",
+        bgcolor: "var(--ios-bg-secondary-elevated)",
+        ...(bout.isMainEvent && {
+          outline: "1px solid var(--ios-accent-orange)",
+        }),
       }}
     >
       <Stack
@@ -114,30 +129,39 @@ export default function BoutCard({ bout }: { bout: Bout }) {
           gap: 1,
         }}
       >
-        <Stack
-          direction="row"
-          spacing={0.75}
-          useFlexGap
-          sx={{ flexWrap: "wrap" }}
-        >
+        <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: "wrap" }}>
           {bout.cardSection && (
-            <Chip label={bout.cardSection} size="small" variant="outlined" />
+            <Chip
+              label={bout.cardSection}
+              size="small"
+              sx={{ bgcolor: "var(--ios-fill-tertiary)", color: "var(--ios-label-primary)" }}
+            />
           )}
           {bout.isMainEvent && (
-            <Chip label="MAIN" size="small" color="secondary" />
+            <Chip
+              label="MAIN"
+              size="small"
+              sx={{ bgcolor: "var(--ios-accent-orange)", color: "#000", fontWeight: 700 }}
+            />
           )}
           {bout.isCoMain && (
             <Chip
               label="CO-MAIN"
               size="small"
-              variant="outlined"
-              color="secondary"
+              sx={{ bgcolor: "var(--ios-fill-tertiary)", color: "var(--ios-label-primary)" }}
             />
           )}
-          <Chip label={bout.discipline} size="small" variant="outlined" />
-          <Chip label={bout.weightClass} size="small" variant="outlined" />
+          <Chip
+            label={bout.discipline}
+            size="small"
+            sx={{ bgcolor: "var(--ios-fill-tertiary)", color: "var(--ios-label-primary)" }}
+          />
         </Stack>
-        <Chip label={result.text} size="small" color={result.color} />
+        <Chip
+          label={result.text}
+          size="small"
+          sx={{ bgcolor: result.bg, color: result.color, fontWeight: 700 }}
+        />
       </Stack>
 
       <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
@@ -149,14 +173,18 @@ export default function BoutCard({ bout }: { bout: Bout }) {
           won={redWon}
         />
 
-        <Stack spacing={0.5} sx={{ px: 0.5, alignItems: "center" }}>
+        <Stack spacing={0.25} sx={{ px: 0.5, alignItems: "center" }}>
           <Typography
-            variant="h6"
-            sx={{ fontWeight: 900, color: "primary.main", letterSpacing: 2 }}
+            sx={{
+              fontWeight: 800,
+              fontSize: "17px",
+              color: "var(--ios-label-secondary)",
+              letterSpacing: 1,
+            }}
           >
             VS
           </Typography>
-          <Typography variant="caption" color="text.secondary">
+          <Typography sx={{ fontSize: "11px", color: "var(--ios-label-tertiary)" }}>
             {bout.rounds}R
           </Typography>
         </Stack>
@@ -172,36 +200,23 @@ export default function BoutCard({ bout }: { bout: Bout }) {
 
       {(redWon || blueWon) && (
         <>
-          <Divider sx={{ my: 1.5 }} />
-          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+          <Divider sx={{ my: 1.5, borderColor: "var(--ios-separator)" }} />
+          <Typography
+            sx={{
+              textAlign: "center",
+              fontSize: "13px",
+              color: "var(--ios-label-secondary)",
+            }}
+          >
             Winner:{" "}
             <Box
               component="span"
-              sx={{ color: "primary.main", fontWeight: 700 }}
+              sx={{ color: "var(--ios-accent-green)", fontWeight: 700 }}
             >
               {redWon ? bout.red.name : bout.blue.name}
             </Box>
           </Typography>
         </>
-      )}
-
-      {bout.sourceUrls[0] && (
-        <Typography
-          component="a"
-          href={bout.sourceUrls[0]}
-          target="_blank"
-          rel="noopener noreferrer"
-          variant="caption"
-          sx={{
-            display: "block",
-            mt: 1.5,
-            color: "text.secondary",
-            textDecoration: "underline",
-            textUnderlineOffset: 2,
-          }}
-        >
-          Source
-        </Typography>
       )}
     </Box>
   );

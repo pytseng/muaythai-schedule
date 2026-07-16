@@ -1,5 +1,6 @@
 html {
   height: 100%;
+  color-scheme: dark;
 }
 
 html,
@@ -11,10 +12,12 @@ body {
 body {
   min-height: 100%;
   margin: 0;
-  background: #0d0d0d;
-  color: #ffffff;
+  background: var(--ios-bg-primary);
+  color: var(--ios-label-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-ios), -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "SF Pro Display", system-ui, sans-serif;
 }
 
 * {
@@ -26,6 +29,37 @@ a {
   text-decoration: none;
 }
 
-html {
-  color-scheme: dark;
+:root {
+  /* iOS semantic colors (dark) */
+  --ios-bg-primary: #000000;
+  --ios-bg-secondary-elevated: #2c2c2e;
+  --ios-bg-tertiary-elevated: #3a3a3c;
+  --ios-label-primary: #ffffff;
+  --ios-label-secondary: rgba(235, 235, 245, 0.7);
+  --ios-label-tertiary: rgba(235, 235, 245, 0.45);
+  --ios-label-vibrant-primary: #f5f5f5;
+  --ios-fill-tertiary: rgba(118, 118, 128, 0.24);
+  --ios-separator: rgba(84, 84, 88, 0.65);
+  --ios-accent: #0a84ff;
+  --ios-accent-green: #30d158;
+  --ios-accent-orange: #ff9f0a;
+
+  /* iOS typography scale */
+  --ios-large-title-size: 34px;
+  --ios-large-title-lh: 41px;
+  --ios-large-title-tracking: 0.4px;
+  --ios-title2-size: 22px;
+  --ios-title2-lh: 28px;
+  --ios-title2-tracking: -0.26px;
+  --ios-caption1-size: 12px;
+  --ios-caption1-lh: 16px;
+  --ios-caption1-tight-lh: 14px;
+
+  /* Layout */
+  --ios-screen-padding: 16px;
+  --ios-card-radius: 16px;
+  --ios-toolbar-bottom-height: 84px;
+  --ios-large-title-top: 62px;
+  --ios-content-top: 116px;
+  --ios-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
