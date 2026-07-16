@@ -7,7 +7,7 @@ import { Calendar, MapPin, Megaphone } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import FightCardInfo from "@/components/ios/FightCardInfo";
 import { ORGANIZATIONS } from "@/lib/events-data";
-import { EVENT_THUMBNAILS, ORG_LOGOS } from "@/lib/ios-assets";
+import { EVENT_THUMBNAILS, getEventLogoSrc } from "@/lib/ios-assets";
 import type { Event } from "@/lib/types";
 
 function truncateMainCard(text: string, max = 38): string {
@@ -19,7 +19,7 @@ export default function EventCard({ event }: { event: Event }) {
   const org = ORGANIZATIONS[event.organizationId];
   const start = parseISO(event.startTime);
   const isLive = event.status === "live";
-  const logoSrc = ORG_LOGOS[event.organizationId];
+  const logoSrc = getEventLogoSrc(event);
   const thumbSrc =
     event.imageUrl ?? EVENT_THUMBNAILS[event.id] ?? EVENT_THUMBNAILS.fallback;
 
@@ -65,6 +65,7 @@ export default function EventCard({ event }: { event: Event }) {
         <Box
           sx={{
             position: "relative",
+            zIndex: 1,
             width: 48,
             height: 48,
             borderRadius: "50%",
@@ -74,27 +75,17 @@ export default function EventCard({ event }: { event: Event }) {
             alignItems: "center",
             justifyContent: "center",
             bgcolor: "#000",
+            boxShadow: "0 2px 8px rgba(0,0,0,0.45)",
           }}
         >
-          {logoSrc ? (
-            <Image
-              src={logoSrc}
-              alt={org?.shortName ?? "Organization"}
-              fill
-              sizes="48px"
-              style={{ objectFit: "cover" }}
-            />
-          ) : (
-            <Typography
-              sx={{
-                fontWeight: 800,
-                fontSize: "0.7rem",
-                color: org?.accent ?? "#fff",
-              }}
-            >
-              {org?.logoInitials ?? "MT"}
-            </Typography>
-          )}
+          <Image
+            src={logoSrc}
+            alt={org?.shortName ?? "Organization"}
+            width={48}
+            height={48}
+            unoptimized
+            style={{ objectFit: "cover", width: 48, height: 48 }}
+          />
         </Box>
       </Box>
 

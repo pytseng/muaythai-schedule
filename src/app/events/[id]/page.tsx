@@ -16,7 +16,7 @@ import { format, parseISO } from "date-fns";
 import BoutCard from "@/components/BoutCard";
 import FightCardInfo from "@/components/ios/FightCardInfo";
 import { ORGANIZATIONS } from "@/lib/events-data";
-import { ORG_LOGOS } from "@/lib/ios-assets";
+import { getEventLogoSrc } from "@/lib/ios-assets";
 import type { Event, EventsPayload } from "@/lib/types";
 
 export default function EventDetailPage() {
@@ -55,7 +55,7 @@ export default function EventDetailPage() {
   }, [params.id]);
 
   const org = event ? ORGANIZATIONS[event.organizationId] : null;
-  const logoSrc = event ? ORG_LOGOS[event.organizationId] : undefined;
+  const logoSrc = event ? getEventLogoSrc(event) : undefined;
   const sortedBouts = event
     ? [...event.bouts].sort((a, b) => a.order - b.order)
     : [];
@@ -155,7 +155,14 @@ export default function EventDetailPage() {
                 }}
               >
                 {logoSrc ? (
-                  <Image src={logoSrc} alt={org.shortName} fill sizes="56px" style={{ objectFit: "cover" }} />
+                  <Image
+                    src={logoSrc}
+                    alt={org.shortName}
+                    width={56}
+                    height={56}
+                    unoptimized
+                    style={{ objectFit: "cover", width: 56, height: 56 }}
+                  />
                 ) : (
                   <Typography sx={{ fontWeight: 800, fontSize: "0.75rem", color: org.accent }}>
                     {org.logoInitials}

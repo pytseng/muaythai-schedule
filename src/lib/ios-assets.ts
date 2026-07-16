@@ -1,17 +1,36 @@
+import type { Event, OrganizationId } from "./types";
+
 export const IOS_ASSETS = {
   eventCardBg: "/assets/ios/event-card-bg.jpg",
-  logoOneFc: "/assets/ios/logo-onefc.png",
-  logoRws: "/assets/ios/logo-rws.png",
-  logoMax: "/assets/ios/logo-max.png",
-  logoOther: "/assets/ios/logo-other.png",
+  /** Design assets from /Assets (Property 1=*.png) */
+  logoOneFc: "/assets/logos/onefc.png",
+  logoRws: "/assets/logos/rws.png",
+  logoMax: "/assets/logos/max.png",
+  logoOther: "/assets/logos/other.png",
 } as const;
 
-export const ORG_LOGOS: Record<string, string | undefined> = {
+export const ORG_LOGOS: Record<OrganizationId | "max", string> = {
   onefc: IOS_ASSETS.logoOneFc,
   rws: IOS_ASSETS.logoRws,
-  max: IOS_ASSETS.logoMax,
   lumpinee: IOS_ASSETS.logoOther,
+  max: IOS_ASSETS.logoMax,
 };
+
+/** Resolve card logo — ONE / One FC events always use the OneFC asset. */
+export function getEventLogoSrc(event: Pick<Event, "id" | "name" | "organizationId">): string {
+  const name = event.name.toLowerCase();
+  const id = event.id.toLowerCase();
+  const isOneFc =
+    event.organizationId === "onefc" ||
+    id.startsWith("one-") ||
+    /\bone\b/.test(name) ||
+    name.includes("one championship") ||
+    name.includes("one friday") ||
+    name.includes("one fight");
+
+  if (isOneFc) return ORG_LOGOS.onefc;
+  return ORG_LOGOS[event.organizationId] ?? IOS_ASSETS.logoOther;
+}
 
 export const EVENT_THUMBNAILS: Record<string, string> = {
   "one-ff-161": "/assets/events/one-ff-161.jpg",

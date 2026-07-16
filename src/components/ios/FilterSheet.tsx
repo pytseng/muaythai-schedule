@@ -77,6 +77,10 @@ export default function FilterSheet({
             m: 0,
             width: "100%",
             maxWidth: 400,
+            maxHeight:
+              "calc(100dvh - var(--ios-toolbar-bottom-height) - var(--ios-safe-bottom) - 32px)",
+            display: "flex",
+            flexDirection: "column",
             borderRadius: "20px",
             bgcolor: "var(--ios-bg-secondary-elevated)",
             boxShadow: "0 16px 48px rgba(0,0,0,0.55)",
@@ -87,18 +91,36 @@ export default function FilterSheet({
         backdrop: { sx: { bgcolor: "rgba(0,0,0,0.45)" } },
       }}
     >
-      <Box sx={{ px: 2, pt: 2.5, pb: 2 }}>
+      <Box
+        sx={{
+          px: 2,
+          pt: 2.5,
+          pb: 1,
+          flexShrink: 0,
+        }}
+      >
         <Typography
           sx={{
             fontSize: "20px",
             fontWeight: 700,
-            mb: 2,
             color: "var(--ios-label-primary)",
           }}
         >
           Filters
         </Typography>
+      </Box>
 
+      <Box
+        sx={{
+          flex: 1,
+          minHeight: 0,
+          overflowY: "auto",
+          overscrollBehavior: "contain",
+          WebkitOverflowScrolling: "touch",
+          px: 2,
+          pb: 1,
+        }}
+      >
         <Stack spacing={2.5}>
           <Box>
             <Typography
@@ -216,23 +238,34 @@ export default function FilterSheet({
               }}
             />
           </Box>
-
-          <Button
-            fullWidth
-            variant="contained"
-            onClick={onClose}
-            sx={{
-              minHeight: 50,
-              borderRadius: "14px",
-              bgcolor: "var(--ios-accent)",
-              fontSize: "17px",
-              fontWeight: 600,
-              "&:hover": { bgcolor: "#0077ed" },
-            }}
-          >
-            Apply
-          </Button>
         </Stack>
+      </Box>
+
+      <Box
+        sx={{
+          flexShrink: 0,
+          px: 2,
+          pt: 1.5,
+          pb: 2,
+          borderTop: "1px solid rgba(255,255,255,0.06)",
+          bgcolor: "var(--ios-bg-secondary-elevated)",
+        }}
+      >
+        <Button
+          fullWidth
+          variant="contained"
+          onClick={onClose}
+          sx={{
+            minHeight: 50,
+            borderRadius: "14px",
+            bgcolor: "var(--ios-accent)",
+            fontSize: "17px",
+            fontWeight: 600,
+            "&:hover": { bgcolor: "#0077ed" },
+          }}
+        >
+          Apply
+        </Button>
       </Box>
     </Dialog>
   );
