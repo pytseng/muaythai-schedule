@@ -1,140 +1,159 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Avatar,
-  Box,
-  Card,
-  CardActionArea,
-  CardContent,
-  Chip,
-  Stack,
-  Typography,
-} from "@mui/material";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
-import SportsMmaIcon from "@mui/icons-material/SportsMma";
+import { Box, Chip, Typography } from "@mui/material";
+import Image from "next/image";
+import { Calendar, MapPin, Megaphone } from "lucide-react";
 import { format, parseISO } from "date-fns";
+import FightCardInfo from "@/components/ios/FightCardInfo";
 import { ORGANIZATIONS } from "@/lib/events-data";
+import { EVENT_THUMBNAILS, getEventLogoSrc } from "@/lib/ios-assets";
 import type { Event } from "@/lib/types";
+
+function truncateMainCard(text: string, max = 38): string {
+  if (text.length <= max) return text;
+  return `${text.slice(0, max - 1)}…`;
+}
 
 export default function EventCard({ event }: { event: Event }) {
   const org = ORGANIZATIONS[event.organizationId];
   const start = parseISO(event.startTime);
   const isLive = event.status === "live";
-  const isPast = event.status === "completed";
+  const logoSrc = getEventLogoSrc(event);
+  const thumbSrc =
+    event.imageUrl ?? EVENT_THUMBNAILS[event.id] ?? EVENT_THUMBNAILS.fallback;
 
   return (
-    <Card
+    <Box
+      component={Link}
+      href={`/events/${event.id}`}
       sx={{
-        bgcolor: "background.paper",
-        transition: "transform 0.15s ease, border-color 0.15s ease",
-        borderColor: isLive ? "primary.main" : "divider",
+        display: "flex",
+        alignItems: "stretch",
+        overflow: "hidden",
+        borderRadius: "var(--ios-card-radius)",
+        bgcolor: "var(--ios-bg-secondary-elevated)",
+        textDecoration: "none",
+        color: "inherit",
+        transition: "transform 0.12s ease",
         "&:active": { transform: "scale(0.98)" },
+        ...(isLive && {
+          outline: "2px solid var(--ios-accent-green)",
+          outlineOffset: 0,
+        }),
       }}
     >
-      <CardActionArea
-        component={Link}
-        href={`/events/${event.id}`}
-        sx={{ minHeight: 120 }}
+      <Box
+        sx={{
+          position: "relative",
+          flexShrink: 0,
+          width: 108,
+          alignSelf: "stretch",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          overflow: "hidden",
+        }}
       >
-        <CardContent sx={{ p: 2 }}>
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>
-            <Avatar
+        <Image
+          src={thumbSrc}
+          alt=""
+          fill
+          sizes="108px"
+          style={{ objectFit: "cover" }}
+        />
+        <Box
+          sx={{
+            position: "relative",
+            zIndex: 1,
+            width: 48,
+            height: 48,
+            borderRadius: "50%",
+            overflow: "hidden",
+            flexShrink: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            bgcolor: "#000",
+            boxShadow: "0 2px 8px rgba(0,0,0,0.45)",
+          }}
+        >
+          <Image
+            src={logoSrc}
+            alt={org?.shortName ?? "Organization"}
+            width={48}
+            height={48}
+            unoptimized
+            style={{ objectFit: "cover", width: 48, height: 48 }}
+          />
+        </Box>
+      </Box>
+
+      <Box
+        sx={{
+          flex: 1,
+          minWidth: 0,
+          display: "flex",
+          flexDirection: "column",
+          gap: "4px",
+          pl: "12px",
+          pr: "16px",
+          py: "16px",
+        }}
+      >
+        <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1 }}>
+          <Typography
+            sx={{
+              flex: 1,
+              fontSize: "var(--ios-title2-size)",
+              fontWeight: 700,
+              lineHeight: "var(--ios-title2-lh)",
+              letterSpacing: "var(--ios-title2-tracking)",
+              color: "var(--ios-label-primary)",
+              wordBreak: "break-word",
+            }}
+          >
+            {event.name}
+          </Typography>
+          {isLive && (
+            <Chip
+              label="LIVE"
+              size="small"
               sx={{
-                width: 52,
-                height: 52,
-                bgcolor: org?.accent ?? "#333",
-                color: "#0A0A0A",
-                fontWeight: 900,
-                fontSize: "0.75rem",
-                flexShrink: 0,
+                height: 22,
+                fontWeight: 700,
+                fontSize: "10px",
+                bgcolor: "var(--ios-accent-green)",
+                color: "#000",
               }}
-            >
-              {org?.logoInitials ?? "MT"}
-            </Avatar>
+            />
+          )}
+        </Box>
 
-            <Box sx={{ flex: 1, minWidth: 0 }}>
-              <Stack
-                direction="row"
-                spacing={1}
-                sx={{ alignItems: "center", mb: 0.5 }}
-              >
-                <Typography
-                  variant="overline"
-                  sx={{ color: org?.accent, lineHeight: 1, fontWeight: 800 }}
-                >
-                  {org?.shortName}
-                </Typography>
-                {isLive && (
-                  <Chip
-                    label="LIVE"
-                    size="small"
-                    color="primary"
-                    sx={{ height: 22, fontWeight: 900 }}
-                  />
-                )}
-                {isPast && (
-                  <Chip
-                    label="RESULT"
-                    size="small"
-                    variant="outlined"
-                    sx={{ height: 22 }}
-                  />
-                )}
-              </Stack>
+        <Box sx={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+          <FightCardInfo icon={Calendar}>
+            {format(start, "EEE, MMM d · h:mm a")}
+          </FightCardInfo>
+          <FightCardInfo icon={MapPin}>{event.venue}</FightCardInfo>
+          <FightCardInfo icon={Megaphone}>
+            {event.cardPending
+              ? "Fight card TBA"
+              : truncateMainCard(event.mainCardSummary)}
+          </FightCardInfo>
+        </Box>
 
-              <Typography
-                variant="h6"
-                sx={{
-                  fontSize: "1.05rem",
-                  lineHeight: 1.25,
-                  mb: 1,
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  display: "-webkit-box",
-                  WebkitLineClamp: 2,
-                  WebkitBoxOrient: "vertical",
-                }}
-              >
-                {event.name}
-              </Typography>
-
-              <Stack spacing={0.5}>
-                <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                  <CalendarMonthIcon sx={{ fontSize: 16, color: "text.secondary" }} />
-                  <Typography variant="body2" color="text.secondary">
-                    {format(start, "EEE, MMM d · h:mm a")}
-                  </Typography>
-                </Stack>
-                <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                  <LocationOnIcon sx={{ fontSize: 16, color: "text.secondary" }} />
-                  <Typography variant="body2" color="text.secondary" noWrap>
-                    {event.venue} · {event.city}
-                  </Typography>
-                </Stack>
-                <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                  <SportsMmaIcon sx={{ fontSize: 16, color: "secondary.main" }} />
-                  <Typography
-                    variant="body2"
-                    sx={{ color: "secondary.main", fontWeight: 600 }}
-                    noWrap
-                  >
-                    {event.cardPending
-                      ? "Fight card TBA"
-                      : event.mainCardSummary}
-                  </Typography>
-                </Stack>
-                <Typography variant="caption" color="text.secondary">
-                  {event.cardPending
-                    ? "Date confirmed · bouts not published"
-                    : `${event.bouts.length} bouts`}
-                </Typography>
-              </Stack>
-            </Box>
-          </Stack>
-        </CardContent>
-      </CardActionArea>
-    </Card>
+        <Typography
+          sx={{
+            fontSize: "var(--ios-caption1-size)",
+            lineHeight: "var(--ios-caption1-tight-lh)",
+            color: "var(--ios-label-secondary)",
+          }}
+        >
+          {event.cardPending
+            ? "Date confirmed · bouts not published"
+            : `${event.bouts.length} Bouts`}
+        </Typography>
+      </Box>
+    </Box>
   );
 }

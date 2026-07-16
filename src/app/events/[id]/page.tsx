@@ -3,23 +3,20 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
-  AppBar,
-  Avatar,
   Box,
   Chip,
   CircularProgress,
-  Container,
   IconButton,
   Stack,
-  Toolbar,
   Typography,
 } from "@mui/material";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
+import Image from "next/image";
+import { Calendar, ChevronLeft, MapPin, Megaphone } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import BoutCard from "@/components/BoutCard";
+import FightCardInfo from "@/components/ios/FightCardInfo";
 import { ORGANIZATIONS } from "@/lib/events-data";
+import { getEventLogoSrc } from "@/lib/ios-assets";
 import type { Event, EventsPayload } from "@/lib/types";
 
 export default function EventDetailPage() {
@@ -58,99 +55,159 @@ export default function EventDetailPage() {
   }, [params.id]);
 
   const org = event ? ORGANIZATIONS[event.organizationId] : null;
+  const logoSrc = event ? getEventLogoSrc(event) : undefined;
   const sortedBouts = event
     ? [...event.bouts].sort((a, b) => a.order - b.order)
     : [];
 
   return (
-    <Box sx={{ minHeight: "100dvh", bgcolor: "background.default", pb: 6 }}>
-      <AppBar
-        position="sticky"
-        elevation={0}
+    <Box
+      sx={{
+        minHeight: "100dvh",
+        bgcolor: "var(--ios-bg-primary)",
+        pb: "calc(16px + var(--ios-safe-bottom))",
+      }}
+    >
+      <Box
         sx={{
+          position: "sticky",
           top: 0,
-          zIndex: (theme) => theme.zIndex.appBar,
-          bgcolor: "rgba(13,13,13,0.92)",
-          backdropFilter: "blur(12px)",
-          borderBottom: "1px solid",
-          borderColor: "divider",
+          zIndex: 10,
+          display: "flex",
+          alignItems: "center",
+          gap: 1,
+          px: "var(--ios-screen-padding)",
+          pt: "max(8px, env(safe-area-inset-top))",
+          pb: 1,
+          minHeight: 44,
+          background: "rgba(0,0,0,0.85)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
         }}
       >
-        <Toolbar sx={{ gap: 1, minHeight: 64 }}>
-          <IconButton
-            edge="start"
-            aria-label="Back to home"
-            onClick={() => router.push("/")}
-            sx={{
-              bgcolor: "rgba(255,255,255,0.06)",
-              "&:hover": { bgcolor: "rgba(255,255,255,0.1)" },
-            }}
-          >
-            <ArrowBackIcon />
-          </IconButton>
-          <Typography variant="h6" sx={{ fontWeight: 800, flex: 1 }} noWrap>
-            Event
-          </Typography>
-        </Toolbar>
-      </AppBar>
+        <IconButton
+          aria-label="Back"
+          onClick={() => router.push("/")}
+          sx={{
+            color: "var(--ios-accent)",
+            ml: -1,
+            minWidth: 44,
+            minHeight: 44,
+          }}
+        >
+          <ChevronLeft size={22} strokeWidth={2} />
+        </IconButton>
+        <Typography
+          sx={{
+            flex: 1,
+            fontSize: "17px",
+            fontWeight: 600,
+            color: "var(--ios-label-primary)",
+            textAlign: "center",
+            mr: 5,
+          }}
+          noWrap
+        >
+          Event
+        </Typography>
+      </Box>
 
-      <Container maxWidth="sm" sx={{ pt: 2.5 }}>
+      <Box sx={{ px: "var(--ios-screen-padding)", pt: 1 }}>
         {loading && (
           <Box sx={{ display: "flex", justifyContent: "center", py: 8 }}>
-            <CircularProgress color="primary" />
+            <CircularProgress sx={{ color: "var(--ios-accent)" }} />
           </Box>
         )}
 
         {error && (
           <Box sx={{ textAlign: "center", py: 6 }}>
-            <Typography color="error" gutterBottom>
-              {error}
-            </Typography>
-            <IconButton onClick={() => router.push("/")}>
-              <ArrowBackIcon />
+            <Typography sx={{ color: "#FF453A", mb: 1 }}>{error}</Typography>
+            <IconButton onClick={() => router.push("/")} sx={{ color: "var(--ios-accent)" }}>
+              <ChevronLeft size={22} strokeWidth={2} />
             </IconButton>
           </Box>
         )}
 
         {event && org && (
           <Stack spacing={2.5}>
-            <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-              <Avatar
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+                p: 2,
+                borderRadius: "var(--ios-card-radius)",
+                bgcolor: "var(--ios-bg-secondary-elevated)",
+              }}
+            >
+              <Box
                 sx={{
-                  width: 64,
-                  height: 64,
-                  bgcolor: org.accent,
-                  color: "#0A0A0A",
-                  fontWeight: 900,
-                  fontSize: "0.9rem",
+                  position: "relative",
+                  width: 56,
+                  height: 56,
+                  borderRadius: "50%",
+                  overflow: "hidden",
+                  flexShrink: 0,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  bgcolor: "#000",
                 }}
               >
-                {org.logoInitials}
-              </Avatar>
+                {logoSrc ? (
+                  <Image
+                    src={logoSrc}
+                    alt={org.shortName}
+                    width={56}
+                    height={56}
+                    unoptimized
+                    style={{ objectFit: "cover", width: 56, height: 56 }}
+                  />
+                ) : (
+                  <Typography sx={{ fontWeight: 800, fontSize: "0.75rem", color: org.accent }}>
+                    {org.logoInitials}
+                  </Typography>
+                )}
+              </Box>
               <Box sx={{ minWidth: 0 }}>
                 <Typography
-                  variant="overline"
-                  sx={{ color: org.accent, fontWeight: 800 }}
+                  sx={{
+                    fontSize: "13px",
+                    fontWeight: 600,
+                    color: "var(--ios-label-secondary)",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.5px",
+                  }}
                 >
                   {org.name}
                 </Typography>
-                <Typography variant="h5" sx={{ fontWeight: 900, lineHeight: 1.15 }}>
+                <Typography
+                  sx={{
+                    fontSize: "var(--ios-title2-size)",
+                    fontWeight: 700,
+                    lineHeight: "var(--ios-title2-lh)",
+                    color: "var(--ios-label-primary)",
+                  }}
+                >
                   {event.name}
                 </Typography>
               </Box>
-            </Stack>
+            </Box>
 
             <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
               <Chip
                 label={event.status.toUpperCase()}
-                color={
-                  event.status === "live"
-                    ? "primary"
-                    : event.status === "upcoming"
-                      ? "secondary"
-                      : "default"
-                }
                 size="small"
+                sx={{
+                  bgcolor:
+                    event.status === "live"
+                      ? "var(--ios-accent-green)"
+                      : event.status === "upcoming"
+                        ? "var(--ios-accent)"
+                        : "var(--ios-fill-tertiary)",
+                  color: event.status === "completed" ? "var(--ios-label-primary)" : "#000",
+                  fontWeight: 700,
+                }}
               />
               <Chip
                 label={
@@ -159,43 +216,45 @@ export default function EventDetailPage() {
                     : `${sortedBouts.length} bouts`
                 }
                 size="small"
-                variant="outlined"
+                sx={{
+                  bgcolor: "var(--ios-fill-tertiary)",
+                  color: "var(--ios-label-primary)",
+                  fontWeight: 600,
+                }}
               />
             </Stack>
 
             <Box
               sx={{
                 p: 2,
-                borderRadius: 3,
-                bgcolor: "background.paper",
-                border: "1px solid",
-                borderColor: "divider",
+                borderRadius: "var(--ios-card-radius)",
+                bgcolor: "var(--ios-bg-secondary-elevated)",
               }}
             >
               <Stack spacing={1.25}>
-                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                  <CalendarMonthIcon sx={{ color: "primary.main" }} />
-                  <Typography>
-                    {format(parseISO(event.startTime), "EEEE, MMM d, yyyy · h:mm a")}
-                  </Typography>
-                </Stack>
-                <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start" }}>
-                  <LocationOnIcon sx={{ color: "secondary.main", mt: 0.2 }} />
-                  <Box>
-                    <Typography sx={{ fontWeight: 700 }}>{event.venue}</Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {event.city}, {event.country}
-                    </Typography>
-                  </Box>
-                </Stack>
+                <FightCardInfo icon={Calendar}>
+                  {format(parseISO(event.startTime), "EEEE, MMM d, yyyy · h:mm a")}
+                </FightCardInfo>
+                <FightCardInfo icon={MapPin}>
+                  {`${event.venue} · ${event.city}, ${event.country}`}
+                </FightCardInfo>
+                {!event.cardPending && (
+                  <FightCardInfo icon={Megaphone}>
+                    {event.mainCardSummary}
+                  </FightCardInfo>
+                )}
                 {event.sourceUrls[0] && (
                   <Typography
                     component="a"
                     href={event.sourceUrls[0]}
                     target="_blank"
                     rel="noopener noreferrer"
-                    variant="body2"
-                    sx={{ color: "primary.main", textDecoration: "underline" }}
+                    sx={{
+                      display: "block",
+                      mt: 0.5,
+                      fontSize: "15px",
+                      color: "var(--ios-accent)",
+                    }}
                   >
                     Verify source
                   </Typography>
@@ -203,7 +262,13 @@ export default function EventDetailPage() {
               </Stack>
             </Box>
 
-            <Typography variant="h6" sx={{ fontWeight: 900 }}>
+            <Typography
+              sx={{
+                fontSize: "20px",
+                fontWeight: 700,
+                color: "var(--ios-label-primary)",
+              }}
+            >
               Fight card
             </Typography>
 
@@ -211,23 +276,21 @@ export default function EventDetailPage() {
               <Box
                 sx={{
                   p: 3,
-                  borderRadius: 3,
-                  bgcolor: "background.paper",
-                  border: "1px dashed",
-                  borderColor: "divider",
+                  borderRadius: "var(--ios-card-radius)",
+                  bgcolor: "var(--ios-bg-secondary-elevated)",
+                  border: "1px dashed var(--ios-separator)",
                   textAlign: "center",
                 }}
               >
-                <Typography sx={{ fontWeight: 700, mb: 0.5 }}>
+                <Typography sx={{ fontWeight: 700, mb: 0.5, fontSize: "17px" }}>
                   Official fight card not published yet
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  Date and venue are confirmed. We will not invent matchups —
-                  check back after the promotion posts the card.
+                <Typography sx={{ color: "var(--ios-label-secondary)", fontSize: "15px" }}>
+                  Date and venue are confirmed. Check back after the promotion posts the card.
                 </Typography>
               </Box>
             ) : (
-              <Stack spacing={1.5}>
+              <Stack spacing="10px">
                 {sortedBouts.map((bout) => (
                   <BoutCard key={bout.id} bout={bout} />
                 ))}
@@ -235,7 +298,7 @@ export default function EventDetailPage() {
             )}
           </Stack>
         )}
-      </Container>
+      </Box>
     </Box>
   );
 }
