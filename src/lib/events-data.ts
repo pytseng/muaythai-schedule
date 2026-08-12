@@ -1,3 +1,4 @@
+import { addHours, isBefore, parseISO } from "date-fns";
 import type { Bout, Discipline, Event, Organization } from "./types";
 
 export const ORGANIZATIONS: Record<string, Organization> = {
@@ -73,10 +74,26 @@ function bout(
   };
 }
 
+/** Derive upcoming / live / completed from start time vs wall clock. */
+export function withResolvedStatuses(
+  events: Event[],
+  now = new Date()
+): Event[] {
+  return events.map((e) => {
+    const start = parseISO(e.startTime);
+    const endApprox = addHours(start, 4);
+    let status: Event["status"];
+    if (isBefore(now, start)) status = "upcoming";
+    else if (isBefore(now, endApprox)) status = "live";
+    else status = "completed";
+    return { ...e, status };
+  });
+}
+
 /**
- * Verified-only live dataset (as of July 15, 2026).
- * Fabricated matchups have been removed. Upcoming RWS/LSC dates without
- * a published card are listed with `cardPending: true` and empty bouts.
+ * Verified-only live dataset (ONE / RWS / Lumpinee Super Champ).
+ * Upcoming RWS/LSC dates without a published card use `cardPending: true`.
+ * Call `withResolvedStatuses` before serving so badges track the real date.
  */
 export function buildLiveEvents(scrapedAt = new Date().toISOString()): Event[] {
   const ff161Sources = [
@@ -95,14 +112,6 @@ export function buildLiveEvents(scrapedAt = new Date().toISOString()): Event[] {
   ];
   const lsc0711Sources = [
     "https://lumpineestadium.com/fights/lumpinee-super-champ-11-july-2026",
-  ];
-  const ff162Sources = [
-    "https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-162-on-july-17/",
-    "https://lumpineestadium.com/fights/one-friday-fights-17-july-2026",
-  ];
-  const fn45Sources = [
-    "https://www.onefc.com/events/onefightnight45/",
-    "https://lumpineestadium.com/fights/one-fight-night-18-july-2026",
   ];
 
   return [
@@ -441,213 +450,451 @@ export function buildLiveEvents(scrapedAt = new Date().toISOString()): Event[] {
       ],
     },
 
-    // ——— UPCOMING: ONE FF 162 & Inner Circle 22 ———
+    // ——— PAST: ONE FF 165 & Inner Circle 25 (Aug 7) ———
     {
-      id: "one-ff-162",
-      name: "ONE Friday Fights 162 & The Inner Circle 22",
+      id: "one-ff-165",
+      name: "ONE Friday Fights 165 & The Inner Circle 25",
       organizationId: "onefc",
-      startTime: "2026-07-17T18:30:00+07:00",
+      startTime: "2026-08-07T18:30:00+07:00",
       venue: "Lumpinee Boxing Stadium",
       city: "Bangkok",
       country: "Thailand",
-      status: "upcoming",
-      mainCardSummary: "Kongklai vs. Adam Benwarwar · Di Bella vs. Zhang title",
+      status: "completed",
+      mainCardSummary: "Petninmungkorn SD Pet · Suakim upsets Anane",
       lastScrapedAt: scrapedAt,
-      sourceUrls: ff162Sources,
+      sourceUrls: [
+        "https://www.onefc.com/events/one-friday-fights-165/",
+        "https://www.onefc.com/news/one-friday-fights-165-main-event-result-petninmungkorn-survives-pets-challenge-to-extend-unbeaten-streak/",
+        "https://www.beinsports.com/en-us/mixed-martial-arts/one-championship/articles/petninmungkorn-beats-teen-sensation-in-razor-close-battle-musaev-gets-first-round-ko-at-one-friday-fights-165-2026-08-08",
+      ],
       bouts: [
-        bout("one-ic-22-1", 1, {
-          cardSection: "The Inner Circle 22",
-          weightClass: "Bantamweight",
+        bout("one-ff-165-9", 1, {
+          cardSection: "ONE Friday Fights 165",
+          weightClass: "Strawweight",
           discipline: "Kickboxing",
-          red: fighter("Yuki Yoza", "Japan"),
-          blue: fighter("Ben Woolliss", "United Kingdom"),
-          sourceUrls: ff162Sources,
+          red: fighter("Tsubasa", "Japan"),
+          blue: fighter("Peng Zihao", "China"),
+          result: "red_win",
+          method: "ko",
+          resultDetail: "KO R1 2:56",
+          sourceUrls: [
+            "https://www.onefc.com/news/one-friday-fights-165-co-main-event-result-ilyas-musaevs-body-shot-folds-suksawat-in-one-round/",
+          ],
         }),
-        bout("one-ic-22-2", 2, {
-          cardSection: "The Inner Circle 22",
-          weightClass: "Bantamweight",
-          red: fighter("Sonrak", "Myanmar"),
-          blue: fighter("Wuttikrai", "Thailand"),
-          sourceUrls: ff162Sources,
+        bout("one-ff-165-8", 2, {
+          cardSection: "ONE Friday Fights 165",
+          weightClass: "Flyweight",
+          red: fighter("Songpandin Chor Kaewwiset", "Thailand"),
+          blue: fighter("Vincenzo Esposito", "Italy"),
+          result: "red_win",
+          method: "tko",
+          resultDetail: "TKO R2 2:22",
+          sourceUrls: [
+            "https://www.onefc.com/news/one-friday-fights-165-co-main-event-result-ilyas-musaevs-body-shot-folds-suksawat-in-one-round/",
+          ],
         }),
-        bout("one-ic-22-3", 3, {
-          cardSection: "The Inner Circle 22",
-          weightClass: "Lightweight",
-          red: fighter("Kompikart", "Thailand"),
-          blue: fighter("Mustafa Al-Tekreeti", "Iraq"),
-          sourceUrls: ff162Sources,
-        }),
-        bout("one-ic-22-4", 4, {
-          cardSection: "The Inner Circle 22",
-          weightClass: "Openweight",
-          discipline: "Submission Grappling",
-          red: fighter("Helena Crevar", "United States"),
-          blue: fighter("Paige Ivette Clymer", "United States"),
-          sourceUrls: ff162Sources,
-        }),
-        bout("one-ic-22-5", 5, {
-          cardSection: "The Inner Circle 22",
-          weightClass: "Strawweight Kickboxing World Championship",
-          discipline: "Kickboxing",
-          red: fighter("Jonathan Di Bella", "Canada"),
-          blue: fighter("Zhang Peimian", "China"),
-          isMainEvent: true,
-          sourceUrls: ff162Sources,
-        }),
-        bout("one-ff-162-9", 6, {
-          cardSection: "ONE Friday Fights 162",
+        bout("one-ff-165-7", 3, {
+          cardSection: "ONE Friday Fights 165",
           weightClass: "Atomweight",
-          red: fighter("Mia Trevorrow", "Australia"),
-          blue: fighter("Magdalena Pircher", "Austria"),
-          sourceUrls: ff162Sources,
+          red: fighter("Pettri Sitjaedang", "Thailand"),
+          blue: fighter("Aung Tun Bo", "Myanmar"),
+          result: "red_win",
+          method: "decision",
+          resultDetail: "Unanimous Decision",
+          sourceUrls: [
+            "https://www.onefc.com/news/one-friday-fights-165-co-main-event-result-ilyas-musaevs-body-shot-folds-suksawat-in-one-round/",
+          ],
         }),
-        bout("one-ff-162-8", 7, {
-          cardSection: "ONE Friday Fights 162",
+        bout("one-ff-165-6", 4, {
+          cardSection: "ONE Friday Fights 165",
+          weightClass: "Strawweight",
+          red: fighter("Superchamp Wutdychonburipraleasing", "Thailand"),
+          blue: fighter("Attachai Looksuan", "Thailand"),
+          result: "red_win",
+          method: "tko",
+          resultDetail: "TKO R1 2:32",
+          sourceUrls: [
+            "https://www.onefc.com/news/one-friday-fights-165-co-main-event-result-ilyas-musaevs-body-shot-folds-suksawat-in-one-round/",
+          ],
+        }),
+        bout("one-ff-165-5", 5, {
+          cardSection: "ONE Friday Fights 165",
           weightClass: "Bantamweight",
-          discipline: "MMA",
-          red: fighter("Mathieu Greco", "Italy"),
-          blue: fighter("Eldiyar Alymseiitov", "Kyrgyzstan"),
-          sourceUrls: ff162Sources,
+          red: fighter("Petanda Kiatyodying", "Thailand"),
+          blue: fighter("Changthong M U Den", "Thailand"),
+          result: "red_win",
+          method: "ko",
+          resultDetail: "KO R1 2:45",
+          sourceUrls: [
+            "https://www.onefc.com/news/one-friday-fights-165-co-main-event-result-ilyas-musaevs-body-shot-folds-suksawat-in-one-round/",
+          ],
         }),
-        bout("one-ff-162-7", 8, {
-          cardSection: "ONE Friday Fights 162",
+        bout("one-ff-165-4", 6, {
+          cardSection: "ONE Friday Fights 165",
           weightClass: "Strawweight",
-          discipline: "Kickboxing",
-          red: fighter("Isaiah Badato", "Australia"),
-          blue: fighter("Ryunosuke Omori", "Japan"),
-          sourceUrls: ff162Sources,
+          red: fighter("Tantawy Ahmed", "Egypt"),
+          blue: fighter("Rawee Looksuan", "Thailand"),
+          result: "red_win",
+          method: "ko",
+          resultDetail: "KO R2 0:39",
+          sourceUrls: [
+            "https://www.onefc.com/news/one-friday-fights-165-co-main-event-result-ilyas-musaevs-body-shot-folds-suksawat-in-one-round/",
+          ],
         }),
-        bout("one-ff-162-6", 9, {
-          cardSection: "ONE Friday Fights 162",
-          weightClass: "Flyweight",
-          red: fighter("Petubon Sor Teanchai", "Thailand"),
-          blue: fighter("Lerdsila Jitmuangnon", "Thailand"),
-          sourceUrls: ff162Sources,
+        bout("one-ff-165-3", 7, {
+          cardSection: "ONE Friday Fights 165",
+          weightClass: "Atomweight",
+          red: fighter("Kom PK Saenchai", "Thailand"),
+          blue: fighter("Monpraram Sitpetchalukan", "Thailand"),
+          result: "red_win",
+          method: "decision",
+          resultDetail: "Unanimous Decision",
+          sourceUrls: [
+            "https://www.onefc.com/news/one-friday-fights-165-co-main-event-result-ilyas-musaevs-body-shot-folds-suksawat-in-one-round/",
+          ],
         }),
-        bout("one-ff-162-5", 10, {
-          cardSection: "ONE Friday Fights 162",
-          weightClass: "Lightweight",
-          red: fighter("Jaxson Hayman", "Australia"),
-          blue: fighter("Liu Quan", "China"),
-          sourceUrls: ff162Sources,
-        }),
-        bout("one-ff-162-4", 11, {
-          cardSection: "ONE Friday Fights 162",
-          weightClass: "Strawweight",
-          red: fighter("Singsuek Sakanupong", "Thailand"),
-          blue: fighter("Watcharaphon Risingmuaythai", "Thailand"),
-          sourceUrls: ff162Sources,
-        }),
-        bout("one-ff-162-3", 12, {
-          cardSection: "ONE Friday Fights 162",
-          weightClass: "Flyweight",
-          red: fighter("Buakaew Sor Sor Pakorn", "Thailand"),
-          blue: fighter("Aldo Cruz", "Mexico"),
-          sourceUrls: ff162Sources,
-        }),
-        bout("one-ff-162-2", 13, {
-          cardSection: "ONE Friday Fights 162",
-          weightClass: "Flyweight",
-          red: fighter("Khunponnoi Sor Sommai", "Thailand"),
-          blue: fighter("Gregor Thom", "Scotland"),
+        bout("one-ff-165-2", 8, {
+          cardSection: "ONE Friday Fights 165",
+          weightClass: "Bantamweight",
+          red: fighter("Ilyas Musaev", "Russia"),
+          blue: fighter("Suksawat PK Saenchai", "Thailand"),
           isCoMain: true,
-          sourceUrls: ff162Sources,
+          result: "red_win",
+          method: "ko",
+          resultDetail: "KO R1 2:11",
+          sourceUrls: [
+            "https://www.onefc.com/news/one-friday-fights-165-co-main-event-result-ilyas-musaevs-body-shot-folds-suksawat-in-one-round/",
+          ],
         }),
-        bout("one-ff-162-1", 14, {
-          cardSection: "ONE Friday Fights 162",
-          weightClass: "Bantamweight",
-          red: fighter("Kongklai Sor Sommai", "Thailand", { gym: "Sor Sommai" }),
-          blue: fighter("Adam Benwarwar", "Morocco"),
+        bout("one-ff-165-1", 9, {
+          cardSection: "ONE Friday Fights 165",
+          weightClass: "Atomweight",
+          red: fighter("Petninmungkorn NamkangIceland", "Thailand"),
+          blue: fighter("Pet Suanluangrodyok", "Thailand"),
           isMainEvent: true,
-          sourceUrls: ff162Sources,
+          result: "red_win",
+          method: "decision",
+          resultDetail: "Split Decision",
+          sourceUrls: [
+            "https://www.onefc.com/news/one-friday-fights-165-main-event-result-petninmungkorn-survives-pets-challenge-to-extend-unbeaten-streak/",
+          ],
+        }),
+        bout("one-ic-25-4", 10, {
+          cardSection: "The Inner Circle 25",
+          weightClass: "Bantamweight Muay Thai World Title Eliminator",
+          red: fighter("Suakim Pongsuphan PK", "Thailand"),
+          blue: fighter("Nabil Anane", "Algeria"),
+          isMainEvent: true,
+          result: "red_win",
+          method: "decision",
+          resultDetail: "Split Decision",
+          sourceUrls: [
+            "https://www.onefc.com/news/i-actually-wobbled-him-suakim-recaps-his-career-defining-upset-win-over-nabil-anane-at-the-inner-circle-25/",
+          ],
+        }),
+        bout("one-ic-25-3", 11, {
+          cardSection: "The Inner Circle 25",
+          weightClass: "Bantamweight",
+          red: fighter("Abdulla Dayakaev", "Russia"),
+          blue: fighter("Superlek Kiatmoo9", "Thailand"),
+          isCoMain: true,
+          result: "red_win",
+          method: "tko",
+          resultDetail: "TKO R2 0:39",
+          sourceUrls: [
+            "https://www.fightbookmma.com/one-friday-fights-165-results-nabil-anane-superlek/",
+          ],
         }),
       ],
     },
 
-    // ——— UPCOMING: ONE Fight Night 45 ———
+    // ——— PAST: RWS / LSC Aug 8 ———
     {
-      id: "one-fn-45",
-      name: "ONE Fight Night 45: Lessei vs. Rabah",
+      id: "rws-2026-08-08",
+      name: "RWS Muay Thai — August 8",
+      organizationId: "rws",
+      startTime: "2026-08-08T19:10:00+07:00",
+      venue: "Rajadamnern Stadium",
+      city: "Bangkok",
+      country: "Thailand",
+      status: "completed",
+      mainCardSummary: "Saturday night card",
+      lastScrapedAt: scrapedAt,
+      cardPending: true,
+      sourceUrls: ["https://muaytix.com/rws/2026-08-08"],
+      bouts: [],
+    },
+    {
+      id: "lsc-2026-08-08",
+      name: "Lumpinee Super Champ — August 8",
+      organizationId: "lumpinee",
+      startTime: "2026-08-08T18:30:00+07:00",
+      venue: "Lumpinee Boxing Stadium",
+      city: "Bangkok",
+      country: "Thailand",
+      status: "completed",
+      mainCardSummary: "Phetnarin vs. Guo Zhonglei (132 lb)",
+      lastScrapedAt: scrapedAt,
+      sourceUrls: [
+        "https://lumpineestadium.com/fights/lumpinee-super-champ-8-august-2026",
+      ],
+      bouts: [
+        bout("lsc-0808-1", 1, {
+          weightClass: "132 lbs",
+          red: fighter("Phetnarin", "Thailand", { gym: "Sathian Muay Thai" }),
+          blue: fighter("Guo Zhonglei", "China"),
+          isMainEvent: true,
+          sourceUrls: [
+            "https://lumpineestadium.com/fights/lumpinee-super-champ-8-august-2026",
+          ],
+        }),
+      ],
+    },
+
+    // ——— THIS WEEK: ONE FF 166 & Inner Circle 26 (Aug 14) ———
+    {
+      id: "one-ff-166",
+      name: "ONE Friday Fights 166 & The Inner Circle 26",
       organizationId: "onefc",
-      startTime: "2026-07-18T08:00:00+07:00",
+      startTime: "2026-08-14T18:30:00+07:00",
       venue: "Lumpinee Boxing Stadium",
       city: "Bangkok",
       country: "Thailand",
       status: "upcoming",
-      mainCardSummary: "Luke Lessei vs. Mohamed Younes Rabah",
+      mainCardSummary: "Khunpon vs. Panpadej · Wanchainoi vs. Petnamkhong",
       lastScrapedAt: scrapedAt,
-      sourceUrls: fn45Sources,
+      sourceUrls: [
+        "https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-166-on-august-14/",
+        "https://www.onefc.com/news/full-card-revealed-for-the-inner-circle-26-on-august-14/",
+      ],
       bouts: [
-        bout("one-fn45-1", 1, {
-          weightClass: "Flyweight",
-          discipline: "MMA",
-          red: fighter("Sanzhar Zakirov", "Uzbekistan"),
-          blue: fighter("Ruslan Satiev", "Russia"),
-          sourceUrls: fn45Sources,
-        }),
-        bout("one-fn45-2", 2, {
-          weightClass: "Strawweight",
-          discipline: "MMA",
-          red: fighter("Ayaka Miura", "Japan"),
-          blue: fighter("Victoria Souza", "Brazil"),
-          sourceUrls: fn45Sources,
-        }),
-        bout("one-fn45-3", 3, {
-          weightClass: "Flyweight",
-          red: fighter("Black Panther", "Thailand"),
-          blue: fighter("Sean Climaco", "United States"),
-          sourceUrls: fn45Sources,
-        }),
-        bout("one-fn45-4", 4, {
-          weightClass: "Strawweight",
-          discipline: "MMA",
-          red: fighter("Bokang Masunyane", "South Africa"),
-          blue: fighter("Lee Seung Cheol", "South Korea"),
-          sourceUrls: fn45Sources,
-        }),
-        bout("one-fn45-5", 5, {
-          weightClass: "Bantamweight",
-          red: fighter("Felipe Lobo", "Brazil"),
-          blue: fighter("Dmitrii Kovtun", "Russia"),
-          sourceUrls: fn45Sources,
-        }),
-        bout("one-fn45-6", 6, {
+        bout("one-ic-26-1", 1, {
+          cardSection: "The Inner Circle 26",
           weightClass: "Atomweight",
-          discipline: "MMA",
-          red: fighter("Jihin Radzuan", "Malaysia"),
-          blue: fighter("Anastasia Nikolakakos", "Canada"),
-          sourceUrls: fn45Sources,
+          red: fighter("Nongnuk Sor Dechapan", "Thailand"),
+          blue: fighter("Saya Ito", "Japan"),
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-the-inner-circle-26-on-august-14/",
+          ],
         }),
-        bout("one-fn45-7", 7, {
-          weightClass: "Flyweight",
-          discipline: "MMA",
-          red: fighter("Lito Adiwang", "Philippines"),
-          blue: fighter("Antonio Cesar", "Brazil"),
-          sourceUrls: fn45Sources,
+        bout("one-ic-26-2", 2, {
+          cardSection: "The Inner Circle 26",
+          weightClass: "Atomweight",
+          red: fighter("Bakjo Sitkhunma", "Thailand"),
+          blue: fighter("Petsuphan Por Prajansi", "Thailand"),
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-the-inner-circle-26-on-august-14/",
+          ],
         }),
-        bout("one-fn45-8", 8, {
-          weightClass: "Flyweight",
-          red: fighter("Suablack Tor Pran49", "Thailand"),
-          blue: fighter("Stephen Irvine", "Scotland"),
+        bout("one-ic-26-3", 3, {
+          cardSection: "The Inner Circle 26",
+          weightClass: "Lightweight",
+          red: fighter("Petkhaokradong Lukjaomaesaithong", "Thailand"),
+          blue: fighter("Vadzim Shapiatsiuk", "Belarus"),
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-the-inner-circle-26-on-august-14/",
+          ],
+        }),
+        bout("one-ic-26-4", 4, {
+          cardSection: "The Inner Circle 26",
+          weightClass: "Bantamweight",
+          red: fighter("Gingsanglek Wor Kumchamnarn", "Thailand", {
+            gym: "PK Saenchai",
+          }),
+          blue: fighter("Dmitri Ramos", "United States"),
           isCoMain: true,
-          sourceUrls: fn45Sources,
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-the-inner-circle-26-on-august-14/",
+          ],
         }),
-        bout("one-fn45-9", 9, {
+        bout("one-ic-26-5", 5, {
+          cardSection: "The Inner Circle 26",
+          weightClass: "Strawweight",
+          red: fighter("Wanchainoi Pongsuphan PK", "Thailand"),
+          blue: fighter("Petnamkhong Sor Maneekhot", "Laos"),
+          isMainEvent: true,
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-the-inner-circle-26-on-august-14/",
+          ],
+        }),
+        bout("one-ff-166-9", 6, {
+          cardSection: "ONE Friday Fights 166",
+          weightClass: "Bantamweight",
+          discipline: "MMA",
+          red: fighter("Chi Lu Lee", "Taiwan"),
+          blue: fighter("Kenya Yamada", "Japan"),
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-166-on-august-14/",
+          ],
+        }),
+        bout("one-ff-166-8", 7, {
+          cardSection: "ONE Friday Fights 166",
+          weightClass: "Atomweight",
+          red: fighter("Nongfahsai Pooksuphan PK", "Thailand"),
+          blue: fighter("Zeynep Cetintas", "Turkey"),
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-166-on-august-14/",
+          ],
+        }),
+        bout("one-ff-166-7", 8, {
+          cardSection: "ONE Friday Fights 166",
+          weightClass: "Bantamweight",
+          discipline: "MMA",
+          red: fighter("Batochir Batsaikhan", "Mongolia"),
+          blue: fighter("Mirmehti Miriyev", "Azerbaijan"),
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-166-on-august-14/",
+          ],
+        }),
+        bout("one-ff-166-6", 9, {
+          cardSection: "ONE Friday Fights 166",
+          weightClass: "Bantamweight",
+          discipline: "Kickboxing",
+          red: fighter("Arthur Klopp", "Germany"),
+          blue: fighter("Gabriel Pereira", "Brazil"),
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-166-on-august-14/",
+          ],
+        }),
+        bout("one-ff-166-5", 10, {
+          cardSection: "ONE Friday Fights 166",
+          weightClass: "Atomweight",
+          red: fighter("Aidangkoeychai Sitkaewprapon", "Thailand"),
+          blue: fighter("Saipetlek Coachnatsamartmuaythai", "Thailand"),
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-166-on-august-14/",
+          ],
+        }),
+        bout("one-ff-166-4", 11, {
+          cardSection: "ONE Friday Fights 166",
           weightClass: "Featherweight",
-          red: fighter("Luke Lessei", "United States"),
-          blue: fighter("Mohamed Younes Rabah", "Algeria"),
+          red: fighter("Pet Sitchalongsak", "Thailand"),
+          blue: fighter("Sompongchai Sit Dr.Charnchai", "Thailand"),
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-166-on-august-14/",
+          ],
+        }),
+        bout("one-ff-166-3", 12, {
+          cardSection: "ONE Friday Fights 166",
+          weightClass: "Flyweight",
+          red: fighter("Kaewkangwan Torfunfarm", "Thailand"),
+          blue: fighter("Babak Haghi", "Iran"),
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-166-on-august-14/",
+          ],
+        }),
+        bout("one-ff-166-2", 13, {
+          cardSection: "ONE Friday Fights 166",
+          weightClass: "Flyweight",
+          red: fighter("Denkriangkrai Mavinn Muaythai", "Thailand"),
+          blue: fighter("Abdessamie Rhenimi", "Morocco"),
+          isCoMain: true,
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-166-on-august-14/",
+          ],
+        }),
+        bout("one-ff-166-1", 14, {
+          cardSection: "ONE Friday Fights 166",
+          weightClass: "Flyweight",
+          red: fighter("Khunpon Aekmuangnon", "Thailand", { gym: "Petchnumnoi" }),
+          blue: fighter("Panpadej Looksuan", "Thailand", { gym: "NF Looksuan" }),
           isMainEvent: true,
-          sourceUrls: fn45Sources,
+          sourceUrls: [
+            "https://www.onefc.com/news/full-card-revealed-for-one-friday-fights-166-on-august-14/",
+          ],
         }),
       ],
     },
 
-    // ——— UPCOMING: schedule confirmed, bout cards not published yet ———
+    // ——— THIS WEEK / WEEKEND: ONE Fight Night 46 (Aug 15 ICT) ———
     {
-      id: "rws-2026-07-18",
-      name: "RWS Muay Thai — July 18",
+      id: "one-fn-46",
+      name: "ONE Fight Night 46: Hemetsberger vs. Diachkova",
+      organizationId: "onefc",
+      startTime: "2026-08-15T08:00:00+07:00",
+      venue: "Lumpinee Boxing Stadium",
+      city: "Bangkok",
+      country: "Thailand",
+      status: "upcoming",
+      mainCardSummary: "Hemetsberger vs. Diachkova (strawweight MT title)",
+      lastScrapedAt: scrapedAt,
+      sourceUrls: [
+        "https://www.onefc.com/events/onefightnight46/",
+        "https://www.onefc.com/news/how-to-watch-one-fight-night-46-hemetsberger-vs-diachkova-live/",
+      ],
+      bouts: [
+        bout("one-fn46-1", 1, {
+          weightClass: "Bantamweight",
+          discipline: "Kickboxing",
+          red: fighter("Denis Souza Jr.", "Brazil"),
+          blue: fighter("Elbrus Osmanov", "Russia"),
+          sourceUrls: ["https://www.onefc.com/events/onefightnight46/"],
+        }),
+        bout("one-fn46-2", 2, {
+          weightClass: "Atomweight",
+          discipline: "MMA",
+          red: fighter("Natalie Salcedo", "United States"),
+          blue: fighter("Magdalena Czaban", "Poland"),
+          sourceUrls: ["https://www.onefc.com/events/onefightnight46/"],
+        }),
+        bout("one-fn46-3", 3, {
+          weightClass: "Featherweight",
+          discipline: "Submission Grappling",
+          red: fighter("Ruan Alvarenga", "Brazil"),
+          blue: fighter("Meyram Maquine Alves", "Brazil"),
+          sourceUrls: ["https://www.onefc.com/events/onefightnight46/"],
+        }),
+        bout("one-fn46-4", 4, {
+          weightClass: "Flyweight",
+          discipline: "MMA",
+          red: fighter("Viet Anh Do", "New Zealand"),
+          blue: fighter("Davi Brandao", "Brazil"),
+          sourceUrls: ["https://www.onefc.com/events/onefightnight46/"],
+        }),
+        bout("one-fn46-5", 5, {
+          weightClass: "Atomweight",
+          discipline: "Kickboxing",
+          red: fighter("Kana Morimoto", "Japan"),
+          blue: fighter("Yu Yau Pui", "Hong Kong"),
+          sourceUrls: ["https://www.onefc.com/events/onefightnight46/"],
+        }),
+        bout("one-fn46-6", 6, {
+          weightClass: "Bantamweight",
+          discipline: "MMA",
+          red: fighter("Jhanlo Mark Sangiao", "Philippines"),
+          blue: fighter("Marcos Aurelio", "Brazil"),
+          sourceUrls: ["https://www.onefc.com/events/onefightnight46/"],
+        }),
+        bout("one-fn46-7", 7, {
+          weightClass: "Featherweight",
+          discipline: "Kickboxing",
+          red: fighter("Nico Carrillo", "Scotland"),
+          blue: fighter("Zhou Jiaqiang", "China"),
+          sourceUrls: ["https://www.onefc.com/events/onefightnight46/"],
+        }),
+        bout("one-fn46-8", 8, {
+          weightClass: "Bantamweight",
+          red: fighter("Nontachai Jitmuangnon", "Thailand"),
+          blue: fighter("Kiamran Nabati", "Russia"),
+          isCoMain: true,
+          sourceUrls: ["https://www.onefc.com/events/onefightnight46/"],
+        }),
+        bout("one-fn46-9", 9, {
+          weightClass: "Strawweight Muay Thai World Championship",
+          red: fighter("Stella Hemetsberger", "Austria"),
+          blue: fighter("Natalia Diachkova", "Russia"),
+          isMainEvent: true,
+          sourceUrls: ["https://www.onefc.com/events/onefightnight46/"],
+        }),
+      ],
+    },
+
+    // ——— THIS WEEK: RWS / LSC Aug 15 ———
+    {
+      id: "rws-2026-08-15",
+      name: "RWS Muay Thai — August 15",
       organizationId: "rws",
-      startTime: "2026-07-18T19:00:00+07:00",
+      startTime: "2026-08-15T19:10:00+07:00",
       venue: "Rajadamnern Stadium",
       city: "Bangkok",
       country: "Thailand",
@@ -656,16 +903,16 @@ export function buildLiveEvents(scrapedAt = new Date().toISOString()): Event[] {
       lastScrapedAt: scrapedAt,
       cardPending: true,
       sourceUrls: [
-        "https://muaytix.com/rws-rajadamnern-world-series/schedule",
-        "https://luimuaythai.com/stadium-locations/rws/",
+        "https://muaytix.com/rws/schedule",
+        "https://muaytix.com/rajadamnern-stadium-tickets/august-2026",
       ],
       bouts: [],
     },
     {
-      id: "lsc-2026-07-18",
-      name: "Lumpinee Super Champ — July 18",
+      id: "lsc-2026-08-15",
+      name: "Lumpinee Super Champ — August 15",
       organizationId: "lumpinee",
-      startTime: "2026-07-18T18:30:00+07:00",
+      startTime: "2026-08-15T18:30:00+07:00",
       venue: "Lumpinee Boxing Stadium",
       city: "Bangkok",
       country: "Thailand",
@@ -673,16 +920,31 @@ export function buildLiveEvents(scrapedAt = new Date().toISOString()): Event[] {
       mainCardSummary: "Fight card TBA",
       lastScrapedAt: scrapedAt,
       cardPending: true,
-      sourceUrls: [
-        "https://lumpineestadium.com/event/lumpinee-super-fight-saturday/2026-07-18-18-30",
-      ],
+      sourceUrls: ["https://muaythaitickets.com/lumpinee-stadium-events/"],
+      bouts: [],
+    },
+
+    // ——— LATER AUGUST: schedule confirmed ———
+    {
+      id: "one-ff-167",
+      name: "ONE Friday Fights 167 & The Inner Circle 27",
+      organizationId: "onefc",
+      startTime: "2026-08-21T18:30:00+07:00",
+      venue: "Lumpinee Boxing Stadium",
+      city: "Bangkok",
+      country: "Thailand",
+      status: "upcoming",
+      mainCardSummary: "Fight card TBA",
+      lastScrapedAt: scrapedAt,
+      cardPending: true,
+      sourceUrls: ["https://muaythaitickets.com/lumpinee-stadium-events/"],
       bouts: [],
     },
     {
-      id: "rws-2026-07-25",
-      name: "RWS Muay Thai — July 25",
+      id: "rws-2026-08-22",
+      name: "RWS Muay Thai — August 22",
       organizationId: "rws",
-      startTime: "2026-07-25T19:00:00+07:00",
+      startTime: "2026-08-22T19:10:00+07:00",
       venue: "Rajadamnern Stadium",
       city: "Bangkok",
       country: "Thailand",
@@ -690,17 +952,14 @@ export function buildLiveEvents(scrapedAt = new Date().toISOString()): Event[] {
       mainCardSummary: "Fight card TBA",
       lastScrapedAt: scrapedAt,
       cardPending: true,
-      sourceUrls: [
-        "https://muaytix.com/rws-rajadamnern-world-series/schedule",
-        "https://luimuaythai.com/stadium-locations/rws/",
-      ],
+      sourceUrls: ["https://muaytix.com/rws/schedule"],
       bouts: [],
     },
     {
-      id: "lsc-2026-07-25",
-      name: "Lumpinee Super Champ — July 25",
+      id: "lsc-2026-08-22",
+      name: "Lumpinee Super Champ — August 22",
       organizationId: "lumpinee",
-      startTime: "2026-07-25T18:30:00+07:00",
+      startTime: "2026-08-22T18:30:00+07:00",
       venue: "Lumpinee Boxing Stadium",
       city: "Bangkok",
       country: "Thailand",
@@ -709,8 +968,53 @@ export function buildLiveEvents(scrapedAt = new Date().toISOString()): Event[] {
       lastScrapedAt: scrapedAt,
       cardPending: true,
       sourceUrls: [
-        "https://lumpineestadium.com/event/lumpinee-super-fight-saturday/2026-07-25-18-30",
+        "https://muaythaitickets.com/etn/lsc-lumpinee-super-champ-traditional-muay-thai-saturday-fight-22-august-2026/",
       ],
+      bouts: [],
+    },
+    {
+      id: "one-ff-168",
+      name: "ONE Friday Fights 168 & The Inner Circle 28",
+      organizationId: "onefc",
+      startTime: "2026-08-28T18:30:00+07:00",
+      venue: "Lumpinee Boxing Stadium",
+      city: "Bangkok",
+      country: "Thailand",
+      status: "upcoming",
+      mainCardSummary: "Fight card TBA",
+      lastScrapedAt: scrapedAt,
+      cardPending: true,
+      sourceUrls: ["https://muaythaitickets.com/lumpinee-stadium-events/"],
+      bouts: [],
+    },
+    {
+      id: "rws-2026-08-29",
+      name: "RWS Muay Thai — August 29",
+      organizationId: "rws",
+      startTime: "2026-08-29T19:10:00+07:00",
+      venue: "Rajadamnern Stadium",
+      city: "Bangkok",
+      country: "Thailand",
+      status: "upcoming",
+      mainCardSummary: "Fight card TBA",
+      lastScrapedAt: scrapedAt,
+      cardPending: true,
+      sourceUrls: ["https://muaytix.com/rws/schedule"],
+      bouts: [],
+    },
+    {
+      id: "lsc-2026-08-29",
+      name: "Lumpinee Super Champ — August 29",
+      organizationId: "lumpinee",
+      startTime: "2026-08-29T18:30:00+07:00",
+      venue: "Lumpinee Boxing Stadium",
+      city: "Bangkok",
+      country: "Thailand",
+      status: "upcoming",
+      mainCardSummary: "Fight card TBA",
+      lastScrapedAt: scrapedAt,
+      cardPending: true,
+      sourceUrls: ["https://muaythaitickets.com/lumpinee-stadium-events/"],
       bouts: [],
     },
   ];

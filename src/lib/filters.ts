@@ -12,10 +12,24 @@ import {
 } from "date-fns";
 import type { Event, TimeframeFilter } from "./types";
 
-/** App "today" anchor for the lab dataset (live as of July 15, 2026). */
-export const APP_TODAY = new Date("2026-07-15T12:00:00+07:00");
+/** Calendar "today" in Asia/Bangkok (noon ICT), recomputed each call. */
+export function getAppToday(now = new Date()): Date {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Bangkok",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const y = parts.find((p) => p.type === "year")?.value;
+  const m = parts.find((p) => p.type === "month")?.value;
+  const d = parts.find((p) => p.type === "day")?.value;
+  return new Date(`${y}-${m}-${d}T12:00:00+07:00`);
+}
 
-export function getVisibleWindow(now = APP_TODAY) {
+/** @deprecated Use getAppToday() so filters stay current across days. */
+export const APP_TODAY = getAppToday();
+
+export function getVisibleWindow(now = getAppToday()) {
   return {
     from: startOfDay(subMonths(now, 3)),
     to: endOfDay(addMonths(now, 3)),
@@ -31,7 +45,7 @@ export function filterEvents(
     now?: Date;
   }
 ): Event[] {
-  const now = opts.now ?? APP_TODAY;
+  const now = opts.now ?? getAppToday();
   const { from, to } = getVisibleWindow(now);
 
   let filtered = events.filter((e) => {

@@ -16,7 +16,7 @@ import SportsMmaIcon from "@mui/icons-material/SportsMma";
 import { format } from "date-fns";
 import EventCard from "@/components/EventCard";
 import EventFilters from "@/components/EventFilters";
-import { filterEvents, uniqueCities, APP_TODAY } from "@/lib/filters";
+import { filterEvents, getAppToday, uniqueCities } from "@/lib/filters";
 import type { Event, EventsPayload, TimeframeFilter } from "@/lib/types";
 
 export default function HomePage() {
@@ -97,7 +97,7 @@ export default function HomePage() {
               Fight nights
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              ±3 months from {format(APP_TODAY, "MMM d, yyyy")} · RWS · ONE · venues
+              ±3 months from {format(getAppToday(), "MMM d, yyyy")} · RWS · ONE · venues
             </Typography>
             {scrapedAt && (
               <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: "block" }}>

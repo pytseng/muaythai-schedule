@@ -21,4 +21,4 @@ Push to GitHub and import the repo in Vercel (or `vercel --prod`).
 
 ## Data
 
-`GET /api/events` simulates a daily scrape of venue cards. Dataset is anchored to **July 15, 2026** with a ±3 month visibility window.
+`GET /api/events` returns venue cards with statuses resolved from the current Asia/Bangkok date. Timeframe filters (Today / This week / This month) use that same live clock, with a ±3 month visibility window.
