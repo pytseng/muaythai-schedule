@@ -21,4 +21,10 @@ Push to GitHub and import the repo in Vercel (or `vercel --prod`).
 
 ## Data
 
-`GET /api/events` returns venue cards with statuses resolved from the current Asia/Bangkok date. Timeframe filters (Today / This week / This month) use that same live clock, with a ±3 month visibility window.
+`GET /api/events` merges:
+
+- **Bangkok (curated):** ONE, RWS, Lumpinee Super Champ
+- **Phuket (live scrape):** Bangla + Patong via [FT Muay Thai Tickets](https://ftmuaythaitickets.com/) WooCommerce Store API
+- **Chiang Mai (live scrape + cadence):** fight list from [Sorying Arena](https://www.soryingarena.com/), filled out with the published Mon-Sat 21:00 schedule
+
+Statuses resolve from the Asia/Bangkok clock. Timeframe filters use that same clock, with a ±3 month visibility window. Response includes a `scrapes` array so you can see if each source succeeded.

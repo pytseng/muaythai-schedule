@@ -46,7 +46,13 @@ export interface Bout {
   sourceUrls: string[];
 }
 
-export type OrganizationId = "rws" | "onefc" | "lumpinee";
+export type OrganizationId =
+  | "rws"
+  | "onefc"
+  | "lumpinee"
+  | "bangla"
+  | "patong"
+  | "chiangmai";
 
 export interface Organization {
   id: OrganizationId;
@@ -79,6 +85,13 @@ export interface EventsPayload {
   events: Event[];
   scrapedAt: string;
   source: string;
+  scrapes?: {
+    sourceId: string;
+    ok: boolean;
+    count: number;
+    error: string | null;
+    fetchedAt: string;
+  }[];
 }
 
 export type TimeframeFilter =

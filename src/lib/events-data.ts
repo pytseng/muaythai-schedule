@@ -23,6 +23,27 @@ export const ORGANIZATIONS: Record<string, Organization> = {
     accent: "#FFD600",
     logoInitials: "LSC",
   },
+  bangla: {
+    id: "bangla",
+    name: "Bangla Boxing Stadium",
+    shortName: "Bangla",
+    accent: "#00BCD4",
+    logoInitials: "BGL",
+  },
+  patong: {
+    id: "patong",
+    name: "Patong Boxing Stadium",
+    shortName: "Patong",
+    accent: "#FF7043",
+    logoInitials: "PTG",
+  },
+  chiangmai: {
+    id: "chiangmai",
+    name: "Chiangmai Boxing Stadium",
+    shortName: "CMBS",
+    accent: "#AB47BC",
+    logoInitials: "CM",
+  },
 };
 
 function fighter(

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "report:sources": "tsx scripts/list-bout-sources.ts"
+    "report:sources": "tsx scripts/list-bout-sources.ts",
+    "scrape:venues": "tsx scripts/scrape-venues.ts"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",

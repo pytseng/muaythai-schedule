@@ -1,24 +1,23 @@
 import { NextResponse } from "next/server";
-import { buildLiveEvents, withResolvedStatuses } from "@/lib/events-data";
+import { loadAllEvents } from "@/lib/scrapers";
 
 export const dynamic = "force-dynamic";
 
-/** Simulated scrape of live Muay Thai schedules; statuses resolve from wall clock. */
+/** Bangkok curated cards + live Phuket / Chiang Mai scrapes. */
 export async function GET() {
   const scrapedAt = new Date().toISOString();
-  // Simulate network scrape latency
-  await new Promise((r) => setTimeout(r, 400 + Math.random() * 400));
-
-  const events = withResolvedStatuses(
-    buildLiveEvents(scrapedAt).map((e) => ({
-      ...e,
-      lastScrapedAt: scrapedAt,
-    }))
-  );
+  const { events, sources, source } = await loadAllEvents(scrapedAt);
 
   return NextResponse.json({
     events,
     scrapedAt,
-    source: "verified-only://onefc+rws+lumpinee",
+    source,
+    scrapes: sources.map((s) => ({
+      sourceId: s.sourceId,
+      ok: s.ok,
+      count: s.events.length,
+      error: s.error ?? null,
+      fetchedAt: s.fetchedAt,
+    })),
   });
 }
