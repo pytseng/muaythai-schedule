@@ -1,5 +1,10 @@
 import { parseISO } from "date-fns";
-import { buildLiveEvents, withResolvedStatuses } from "../events-data";
+import {
+  buildBjjEvents,
+  buildLiveEvents,
+  buildMmaBoxingEvents,
+  withResolvedStatuses,
+} from "../events-data";
 import { getVisibleWindow } from "../filters";
 import type { Event } from "../types";
 import { scrapeChiangMai } from "./chiangmai";
@@ -36,8 +41,24 @@ export async function loadAllEvents(
     lastScrapedAt: scrapedAt,
   }));
 
+  const bjj = buildBjjEvents(scrapedAt).map((e) => ({
+    ...e,
+    lastScrapedAt: scrapedAt,
+  }));
+
+  const mmaBoxing = buildMmaBoxingEvents(scrapedAt).map((e) => ({
+    ...e,
+    lastScrapedAt: scrapedAt,
+  }));
+
   const byId = new Map<string, Event>();
-  for (const e of [...bangkok, ...phuket.events, ...chiangmai.events]) {
+  for (const e of [
+    ...bangkok,
+    ...bjj,
+    ...mmaBoxing,
+    ...phuket.events,
+    ...chiangmai.events,
+  ]) {
     byId.set(e.id, e);
   }
 
@@ -50,6 +71,8 @@ export async function loadAllEvents(
 
   const sourceParts = [
     "curated://onefc+rws+lumpinee",
+    "curated://iris+afg+adcc",
+    "curated://ufc+zuffaboxing",
     phuket.ok ? "scrape://ft-phuket" : "scrape://ft-phuket(failed)",
     chiangmai.ok
       ? "scrape://sorying-chiangmai"

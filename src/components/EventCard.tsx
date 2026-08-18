@@ -14,13 +14,12 @@ import {
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import SportsMmaIcon from "@mui/icons-material/SportsMma";
-import { format, parseISO } from "date-fns";
+import { formatEventShort } from "@/lib/event-time";
 import { ORGANIZATIONS } from "@/lib/events-data";
 import type { Event } from "@/lib/types";
 
 export default function EventCard({ event }: { event: Event }) {
   const org = ORGANIZATIONS[event.organizationId];
-  const start = parseISO(event.startTime);
   const isLive = event.status === "live";
   const isPast = event.status === "completed";
 
@@ -104,7 +103,7 @@ export default function EventCard({ event }: { event: Event }) {
                 <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
                   <CalendarMonthIcon sx={{ fontSize: 16, color: "text.secondary" }} />
                   <Typography variant="body2" color="text.secondary">
-                    {format(start, "EEE, MMM d · h:mm a")}
+                    {formatEventShort(event.startTime)}
                   </Typography>
                 </Stack>
                 <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
@@ -120,14 +119,12 @@ export default function EventCard({ event }: { event: Event }) {
                     sx={{ color: "secondary.main", fontWeight: 600 }}
                     noWrap
                   >
-                    {event.cardPending
-                      ? "Fight card TBA"
-                      : event.mainCardSummary}
+                    {event.cardPending ? "Card TBA" : event.mainCardSummary}
                   </Typography>
                 </Stack>
                 <Typography variant="caption" color="text.secondary">
                   {event.cardPending
-                    ? "Date confirmed · bouts not published"
+                    ? "Date confirmed · card not published"
                     : `${event.bouts.length} bouts`}
                 </Typography>
               </Stack>

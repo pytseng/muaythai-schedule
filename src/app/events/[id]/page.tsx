@@ -17,7 +17,7 @@ import {
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
-import { format, parseISO } from "date-fns";
+import { formatEventLong } from "@/lib/event-time";
 import BoutCard from "@/components/BoutCard";
 import { ORGANIZATIONS } from "@/lib/events-data";
 import type { Event, EventsPayload } from "@/lib/types";
@@ -175,9 +175,7 @@ export default function EventDetailPage() {
               <Stack spacing={1.25}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                   <CalendarMonthIcon sx={{ color: "primary.main" }} />
-                  <Typography>
-                    {format(parseISO(event.startTime), "EEEE, MMM d, yyyy · h:mm a")}
-                  </Typography>
+                  <Typography>{formatEventLong(event.startTime)}</Typography>
                 </Stack>
                 <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start" }}>
                   <LocationOnIcon sx={{ color: "secondary.main", mt: 0.2 }} />
@@ -204,7 +202,7 @@ export default function EventDetailPage() {
             </Box>
 
             <Typography variant="h6" sx={{ fontWeight: 900 }}>
-              Fight card
+              Card
             </Typography>
 
             {event.cardPending || sortedBouts.length === 0 ? (
@@ -219,11 +217,11 @@ export default function EventDetailPage() {
                 }}
               >
                 <Typography sx={{ fontWeight: 700, mb: 0.5 }}>
-                  Official fight card not published yet
+                  Official card not published yet
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  Date and venue are confirmed. We will not invent matchups —
-                  check back after the promotion posts the card.
+                  Date and venue are confirmed. We will not invent matchups or
+                  brackets — check back after the promotion posts the card.
                 </Typography>
               </Box>
             ) : (

@@ -103,6 +103,7 @@ function productToEvent(p: StoreProduct, scrapedAt: string): Event | null {
         ? `Bangla Stadium - ${mm}/${dd}`
         : `Patong Stadium - ${mm}/${dd}`,
     organizationId: org.organizationId,
+    sport: "Muay Thai",
     startTime,
     venue: org.venue,
     city: "Phuket",

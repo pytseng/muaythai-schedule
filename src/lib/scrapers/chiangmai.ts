@@ -47,6 +47,7 @@ function makeEvent(
     id: `chiangmai-${y}-${mm}-${dd}`,
     name: `Chiangmai Boxing Stadium - ${mm}/${dd}`,
     organizationId: "chiangmai",
+    sport: "Muay Thai",
     startTime: `${y}-${mm}-${dd}T21:00:00+07:00`,
     venue: "Chiangmai Boxing Stadium",
     city: "Chiang Mai",

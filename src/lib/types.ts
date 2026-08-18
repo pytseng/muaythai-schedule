@@ -17,7 +17,12 @@ export type Discipline =
   | "Muay Thai"
   | "Kickboxing"
   | "MMA"
-  | "Submission Grappling";
+  | "Submission Grappling"
+  | "BJJ"
+  | "Boxing";
+
+/** Event-level sport category, used for the "martial art type" filter. */
+export type Sport = "Muay Thai" | "BJJ" | "MMA" | "Boxing";
 
 export interface Fighter {
   name: string;
@@ -52,7 +57,12 @@ export type OrganizationId =
   | "lumpinee"
   | "bangla"
   | "patong"
-  | "chiangmai";
+  | "chiangmai"
+  | "iris"
+  | "afg"
+  | "adcc"
+  | "ufc"
+  | "zuffaboxing";
 
 export interface Organization {
   id: OrganizationId;
@@ -66,6 +76,7 @@ export interface Event {
   id: string;
   name: string;
   organizationId: OrganizationId;
+  sport: Sport;
   /** ISO datetime in Asia/Bangkok */
   startTime: string;
   venue: string;

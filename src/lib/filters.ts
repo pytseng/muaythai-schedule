@@ -10,7 +10,7 @@ import {
   startOfWeek,
   subMonths,
 } from "date-fns";
-import type { Event, TimeframeFilter } from "./types";
+import type { Event, Sport, TimeframeFilter } from "./types";
 
 /** Calendar "today" in Asia/Bangkok (noon ICT), recomputed each call. */
 export function getAppToday(now = new Date()): Date {
@@ -42,6 +42,8 @@ export function filterEvents(
     timeframe: TimeframeFilter;
     city: string;
     date: string | null;
+    /** Empty or omitted = all sports. */
+    sports?: Sport[];
     now?: Date;
   }
 ): Event[] {
@@ -57,6 +59,11 @@ export function filterEvents(
     filtered = filtered.filter(
       (e) => e.city.toLowerCase() === opts.city.toLowerCase()
     );
+  }
+
+  if (opts.sports && opts.sports.length > 0) {
+    const sports = opts.sports;
+    filtered = filtered.filter((e) => sports.includes(e.sport));
   }
 
   if (opts.date) {
@@ -117,3 +124,5 @@ export function filterEvents(
 export function uniqueCities(events: Event[]): string[] {
   return [...new Set(events.map((e) => e.city))].sort();
 }
+
+export const SPORTS: Sport[] = ["Muay Thai", "BJJ", "MMA", "Boxing"];

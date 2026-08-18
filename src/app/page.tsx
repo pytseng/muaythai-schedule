@@ -17,7 +17,7 @@ import { format } from "date-fns";
 import EventCard from "@/components/EventCard";
 import EventFilters from "@/components/EventFilters";
 import { filterEvents, getAppToday, uniqueCities } from "@/lib/filters";
-import type { Event, EventsPayload, TimeframeFilter } from "@/lib/types";
+import type { Event, EventsPayload, Sport, TimeframeFilter } from "@/lib/types";
 
 export default function HomePage() {
   const [events, setEvents] = useState<Event[]>([]);
@@ -28,6 +28,7 @@ export default function HomePage() {
   const [timeframe, setTimeframe] = useState<TimeframeFilter>("all");
   const [city, setCity] = useState("all");
   const [date, setDate] = useState("");
+  const [sports, setSports] = useState<Sport[]>([]);
 
   const loadEvents = useCallback(async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true);
@@ -59,9 +60,20 @@ export default function HomePage() {
         timeframe,
         city,
         date: date || null,
+        sports,
       }),
-    [events, timeframe, city, date]
+    [events, timeframe, city, date, sports]
   );
+
+  const anyFilterActive =
+    timeframe !== "all" || sports.length > 0 || city !== "all" || !!date;
+
+  const resetFilters = useCallback(() => {
+    setTimeframe("all");
+    setCity("all");
+    setDate("");
+    setSports([]);
+  }, []);
 
   return (
     <Box sx={{ minHeight: "100dvh", bgcolor: "background.default", pb: 6 }}>
@@ -83,9 +95,6 @@ export default function HomePage() {
             <Typography variant="h6" sx={{ fontWeight: 900, lineHeight: 1.1 }}>
               RINGCARD
             </Typography>
-            <Typography variant="caption" color="text.secondary">
-              Muay Thai live schedule
-            </Typography>
           </Box>
         </Toolbar>
       </AppBar>
@@ -94,10 +103,10 @@ export default function HomePage() {
         <Stack spacing={2.5}>
           <Box>
             <Typography variant="h5" sx={{ fontWeight: 900, mb: 0.5 }}>
-              Fight nights
+              Fight nights & tournaments
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              ±3 months from {format(getAppToday(), "MMM d, yyyy")} · RWS · ONE · venues
+              ±3 months from {format(getAppToday(), "MMM d, yyyy")} · Muay Thai · BJJ · MMA · Boxing
             </Typography>
             {scrapedAt && (
               <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: "block" }}>
@@ -110,10 +119,12 @@ export default function HomePage() {
             timeframe={timeframe}
             city={city}
             date={date}
+            sports={sports}
             cities={cities}
             onTimeframeChange={setTimeframe}
             onCityChange={setCity}
             onDateChange={setDate}
+            onSportsChange={setSports}
           />
 
           <Button
@@ -164,11 +175,11 @@ export default function HomePage() {
                 No events match
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                Try another timeframe, city, or clear the date filter.
+                Try another timeframe, sport, city, or date.
               </Typography>
-              {date && (
-                <Button onClick={() => setDate("")} sx={{ mt: 2 }}>
-                  Clear date
+              {anyFilterActive && (
+                <Button onClick={resetFilters} sx={{ mt: 2 }}>
+                  Reset filters
                 </Button>
               )}
             </Box>

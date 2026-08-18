@@ -44,6 +44,41 @@ export const ORGANIZATIONS: Record<string, Organization> = {
     accent: "#AB47BC",
     logoInitials: "CM",
   },
+  iris: {
+    id: "iris",
+    name: "IRIS Jiu-Jitsu Championship",
+    shortName: "IRIS",
+    accent: "#7C4DFF",
+    logoInitials: "IRIS",
+  },
+  afg: {
+    id: "afg",
+    name: "AFG Open",
+    shortName: "AFG",
+    accent: "#2979FF",
+    logoInitials: "AFG",
+  },
+  adcc: {
+    id: "adcc",
+    name: "ADCC Submission Fighting World Championship",
+    shortName: "ADCC",
+    accent: "#F50057",
+    logoInitials: "ADCC",
+  },
+  ufc: {
+    id: "ufc",
+    name: "Ultimate Fighting Championship",
+    shortName: "UFC",
+    accent: "#D20A0A",
+    logoInitials: "UFC",
+  },
+  zuffaboxing: {
+    id: "zuffaboxing",
+    name: "Zuffa Boxing",
+    shortName: "Zuffa Boxing",
+    accent: "#FFC400",
+    logoInitials: "ZB",
+  },
 };
 
 function fighter(
@@ -117,6 +152,12 @@ export function withResolvedStatuses(
  * Call `withResolvedStatuses` before serving so badges track the real date.
  */
 export function buildLiveEvents(scrapedAt = new Date().toISOString()): Event[] {
+  const withSport = (events: Omit<Event, "sport">[]): Event[] =>
+    events.map((e) => ({ ...e, sport: "Muay Thai" }));
+  return withSport(buildLiveEventsRaw(scrapedAt));
+}
+
+function buildLiveEventsRaw(scrapedAt: string): Omit<Event, "sport">[] {
   const ff161Sources = [
     "https://www.beinsports.com/en-us/mixed-martial-arts/one-championship/articles/one-friday-fights-161-results-18-year-old-star-jaradchai-overcomes-adversity-petsiam-demolishes-taghizade-2026-07-10",
     "https://cagesidepress.com/2026/07/10/one-friday-fights-161-the-inner-circle-21-live-stream-and-results/",
@@ -1037,6 +1078,140 @@ export function buildLiveEvents(scrapedAt = new Date().toISOString()): Event[] {
       cardPending: true,
       sourceUrls: ["https://muaythaitickets.com/lumpinee-stadium-events/"],
       bouts: [],
+    },
+  ];
+}
+
+/**
+ * Verified-only BJJ / submission grappling tournament dataset.
+ * Tournaments announce brackets shortly before competition day, so these
+ * are schedule-only entries (`cardPending: true`) until matchups are public —
+ * same convention as the Muay Thai "card TBA" events above.
+ */
+export function buildBjjEvents(scrapedAt = new Date().toISOString()): Event[] {
+  const events: Omit<Event, "sport">[] = [
+    {
+      id: "iris-2026-08-29",
+      name: "2026 IRIS Jiu-Jitsu Championship Bangkok",
+      organizationId: "iris",
+      startTime: "2026-08-29T09:00:00+07:00",
+      venue: "Venue TBA",
+      city: "Bangkok",
+      country: "Thailand",
+      status: "upcoming",
+      mainCardSummary: "Gi & No-Gi · Kids, Adults, Masters divisions",
+      lastScrapedAt: scrapedAt,
+      cardPending: true,
+      sourceUrls: [
+        "https://jiujitsublog.com/bjj-tournaments/bangkok",
+        "https://smoothcomp.com/en/event/32094",
+      ],
+      bouts: [],
+    },
+    {
+      id: "afg-2026-10-24",
+      name: "AFG Open October Eclipse 2026",
+      organizationId: "afg",
+      startTime: "2026-10-24T10:00:00+07:00",
+      venue: "Imperial World Samrong",
+      city: "Bangkok",
+      country: "Thailand",
+      status: "upcoming",
+      mainCardSummary: "Gi & No-Gi · IBJJF ruleset · Absolute Pro division",
+      lastScrapedAt: scrapedAt,
+      cardPending: true,
+      sourceUrls: [
+        "https://sportsbracket.org/events/afg-open-october-eclipse-2026",
+        "https://afg-open.com/",
+      ],
+      bouts: [],
+    },
+    {
+      id: "adcc-2026-09-12",
+      name: "2026 ADCC Submission Fighting World Championship",
+      organizationId: "adcc",
+      startTime: "2026-09-12T10:00:00+02:00",
+      venue: "Tauron Arena Kraków",
+      city: "Kraków",
+      country: "Poland",
+      status: "upcoming",
+      mainCardSummary: "No-Gi · weight-class brackets + Absolute divisions",
+      lastScrapedAt: scrapedAt,
+      cardPending: true,
+      sourceUrls: [
+        "https://www.grapplerhq.com/events/adcc-worlds/",
+        "https://www.flograppling.com/articles/14439885-confirmed-adcc-worlds-coming-to-poland-in-2026-venue-dates-set",
+        "https://adcombat.com/adcc-world-championship-2026-announced/",
+      ],
+      bouts: [],
+    },
+  ];
+  return events.map((e) => ({ ...e, sport: "BJJ" }));
+}
+
+/**
+ * Verified-only MMA / boxing dataset. Only the confirmed headline bout is
+ * listed for each card — undercards have not been officially announced, so
+ * `mainCardSummary` and the single bout reflect exactly what's sourced.
+ */
+export function buildMmaBoxingEvents(scrapedAt = new Date().toISOString()): Event[] {
+  const ufc333Sources = ["https://en.wikipedia.org/wiki/UFC_333"];
+  const garciaBennSources = [
+    "https://www.espn.com/boxing/story/_/id/49368276/garcia-defend-wbc-welterweight-title-vs-benn-sept-12-vegas",
+    "https://www.skysports.com/boxing/news/12183/13561973/conor-benn-vs-ryan-garcia-wbc-welterweight-title-fight-announced-in-las-vegas-on-september-12",
+    "https://www.boxingscene.com/articles/ryan-garcia-conor-benn-fight-confirmed-for-september-12-in-las-vegas",
+  ];
+
+  return [
+    {
+      id: "ufc-333",
+      name: "UFC 333: Volkanovski vs. Evloev",
+      organizationId: "ufc",
+      sport: "MMA",
+      startTime: "2026-10-24T18:00:00+04:00",
+      venue: "Etihad Arena",
+      city: "Abu Dhabi",
+      country: "United Arab Emirates",
+      status: "upcoming",
+      mainCardSummary: "Volkanovski vs. Evloev (Featherweight Title)",
+      lastScrapedAt: scrapedAt,
+      sourceUrls: ufc333Sources,
+      bouts: [
+        bout("ufc-333-1", 1, {
+          weightClass: "Featherweight Title",
+          discipline: "MMA",
+          rounds: 5,
+          red: fighter("Alexander Volkanovski", "Australia"),
+          blue: fighter("Movsar Evloev", "Russia"),
+          isMainEvent: true,
+          sourceUrls: ufc333Sources,
+        }),
+      ],
+    },
+    {
+      id: "garcia-vs-benn-2026-09-12",
+      name: "Ryan Garcia vs. Conor Benn",
+      organizationId: "zuffaboxing",
+      sport: "Boxing",
+      startTime: "2026-09-12T19:00:00-07:00",
+      venue: "T-Mobile Arena",
+      city: "Las Vegas",
+      country: "United States",
+      status: "upcoming",
+      mainCardSummary: "Garcia vs. Benn (WBC Welterweight World Title)",
+      lastScrapedAt: scrapedAt,
+      sourceUrls: garciaBennSources,
+      bouts: [
+        bout("garcia-benn-1", 1, {
+          weightClass: "WBC Welterweight World Title",
+          discipline: "Boxing",
+          rounds: 12,
+          red: fighter("Ryan Garcia", "United States"),
+          blue: fighter("Conor Benn", "United Kingdom"),
+          isMainEvent: true,
+          sourceUrls: garciaBennSources,
+        }),
+      ],
     },
   ];
 }
