@@ -16,6 +16,7 @@ import SportsMmaIcon from "@mui/icons-material/SportsMma";
 import { format } from "date-fns";
 import EventCard from "@/components/EventCard";
 import EventFilters from "@/components/EventFilters";
+import UserMenu from "@/components/UserMenu";
 import { filterEvents, getAppToday, uniqueCities } from "@/lib/filters";
 import type { Event, EventsPayload, Sport, TimeframeFilter } from "@/lib/types";
 
@@ -96,6 +97,7 @@ export default function HomePage() {
               RINGCARD
             </Typography>
           </Box>
+          <UserMenu />
         </Toolbar>
       </AppBar>
 

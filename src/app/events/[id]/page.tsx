@@ -19,6 +19,7 @@ import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { formatEventLong } from "@/lib/event-time";
 import BoutCard from "@/components/BoutCard";
+import UserMenu from "@/components/UserMenu";
 import { ORGANIZATIONS } from "@/lib/events-data";
 import type { Event, EventsPayload } from "@/lib/types";
 
@@ -91,6 +92,7 @@ export default function EventDetailPage() {
           <Typography variant="h6" sx={{ fontWeight: 800, flex: 1 }} noWrap>
             Event
           </Typography>
+          <UserMenu />
         </Toolbar>
       </AppBar>
 

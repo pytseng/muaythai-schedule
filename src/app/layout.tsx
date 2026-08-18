@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SessionProvider } from "next-auth/react";
 import ThemeRegistry from "@/components/ThemeRegistry";
 import "./globals.css";
 
@@ -35,7 +36,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-        <ThemeRegistry>{children}</ThemeRegistry>
+        <SessionProvider>
+          <ThemeRegistry>{children}</ThemeRegistry>
+        </SessionProvider>
       </body>
     </html>
   );
